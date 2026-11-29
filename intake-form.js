@@ -494,6 +494,14 @@
         .then(function(res) { return res.json(); })
         .then(function(data) {
             if (data.success) {
+                // GA4 conversion candidate: emit only after Web3Forms confirms receipt.
+                // Do not send names, emails, phone numbers or free-text form responses.
+                // Consent Mode must already have granted analytics_storage.
+                try {
+                    if (localStorage.getItem('dsn_consent') === 'granted' && typeof gtag === 'function') {
+                        gtag('event', 'generate_lead', { lead_type: 'project_enquiry', method: 'web3forms' });
+                    }
+                } catch (err) { /* analytics must never interrupt the submission */ }
                 console.log('Lead submitted successfully:', formData.email);
             } else {
                 console.error('Web3Forms error:', data.message);
