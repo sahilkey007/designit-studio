@@ -31,11 +31,8 @@ jobs:
       - name: Enforce sitemap URL coverage (blocking)
         run: node generate-sitemaps.js --check-urls
 
-      # The strict check also compares historic lastmod metadata. Keep it
-      # informational until that older metadata has been regenerated.
-      - name: Audit sitemap metadata currency (informational)
+      - name: Enforce exact sitemap metadata and URL consistency (blocking)
         run: node generate-sitemaps.js --check
-        continue-on-error: true
 
   external-link-inventory:
     name: External links (informational)
