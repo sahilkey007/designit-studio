@@ -28,6 +28,16 @@ jobs:
       - name: Validate internal links and JSON-LD
         run: node scripts/validate-site.mjs
 
+      - name: Regenerate canonical sitemaps (temporary diagnostic)
+        run: |
+          node generate-sitemaps.js
+          echo '__SITEMAP_MAIN_START__'
+          cat sitemap.xml
+          echo '__SITEMAP_MAIN_END__'
+          echo '__SITEMAP_BLOG_START__'
+          cat blog/sitemap.xml
+          echo '__SITEMAP_BLOG_END__'
+
       - name: Enforce sitemap URL coverage (blocking)
         run: node generate-sitemaps.js --check-urls
 
