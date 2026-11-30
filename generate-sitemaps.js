@@ -14,6 +14,7 @@
  * Usage:
  *   node generate-sitemaps.js         # write sitemap.xml + blog/sitemap.xml
  *   node generate-sitemaps.js --check # exit 1 if the files are out of date (CI)
+ *   node generate-sitemaps.js --check-urls # exit 1 on missing/extra/duplicate sitemap URLs; report metadata drift without blocking
  */
 'use strict';
 
@@ -119,7 +120,8 @@ function buildXml(entries) {
 }
 
 function main() {
-  const check = process.argv.includes('--check');
+  const checkUrlsOnly = process.argv.includes('--check-urls');
+  const check = process.argv.includes('--check') || checkUrlsOnly;
 
   const files = walk(ROOT, []).map((abs) => ({
     abs,
@@ -152,7 +154,27 @@ function main() {
   let dirty = false;
   for (const [file, xml, count] of targets) {
     const current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
-    if (current !== xml) {
+    if (checkUrlsOnly) {
+      // Compare URL coverage, including duplicates, independently from lastmod.
+      // The existing --check still enforces the full XML content.
+      const locations = (value) => value
+        ? [...value.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]).sort()
+        : [];
+      const expected = locations(xml);
+      const actual = locations(current);
+      if (!current || JSON.stringify(actual) !== JSON.stringify(expected)) {
+        dirty = true;
+        console.error('SITEMAP URL COVERAGE MISMATCH:', path.relative(ROOT, file));
+        const uniqueActual = new Set(actual);
+        const uniqueExpected = new Set(expected);
+        for (const url of expected.filter((url) => !uniqueActual.has(url))) console.error('  MISSING:', url);
+        for (const url of actual.filter((url) => !uniqueExpected.has(url))) console.error('  EXTRA:', url);
+        if (actual.length !== uniqueActual.size) console.error('  DUPLICATE URL(s) present');
+      } else {
+        console.log('PASS sitemap URL coverage:', path.relative(ROOT, file), '(' + count + ' URLs)');
+        if (current !== xml) console.log('NOTICE: sitemap lastmod/metadata differs; run node generate-sitemaps.js when updating content.');
+      }
+    } else if (current !== xml) {
       dirty = true;
       if (check) {
         console.log(`OUT OF DATE: ${path.relative(ROOT, file)}`);
@@ -173,7 +195,7 @@ function main() {
   }
 
   if (check && dirty) {
-    console.log('\nRun `node generate-sitemaps.js` to update.');
+    console.log(checkUrlsOnly ? '\nFix missing, extra or duplicate sitemap URLs.' : '\nRun `node generate-sitemaps.js` to update.');
     process.exit(1);
   }
   if (!check) {
