@@ -28,9 +28,12 @@ jobs:
       - name: Validate internal links and JSON-LD
         run: node scripts/validate-site.mjs
 
-      # Existing sitemap generator compares git-based lastmod and URL entries.
-      # Keep this non-blocking until historic sitemap drift is reconciled.
-      - name: Audit sitemap currency (informational)
+      - name: Enforce sitemap URL coverage (blocking)
+        run: node generate-sitemaps.js --check-urls
+
+      # The strict check also compares historic lastmod metadata. Keep it
+      # informational until that older metadata has been regenerated.
+      - name: Audit sitemap metadata currency (informational)
         run: node generate-sitemaps.js --check
         continue-on-error: true
 
