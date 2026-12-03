@@ -6,7 +6,56 @@
     <atom:link href="https://designit.co.in/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical UI/UX and product design insights from Designit: B2B SaaS, Fintech, EdTech, and Real Estate design case studies and guides.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Sep 2026 16:41:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>How to Build a Design System for a Startup (India Guide, 2026)</title>
+      <link>https://designit.co.in/blog/how-to-build-a-design-system-startup-india/</link>
+      <guid isPermaLink="true">https://designit.co.in/blog/how-to-build-a-design-system-startup-india/</guid>
+      <pubDate>Mon, 16 Nov 2026 09:00:00 +0000</pubDate>
+      <description>How to build a design system for a startup in 6 steps: audit, tokens, components, accessibility, code, governance. India costs and timelines.</description>
+    </item>
+    <item>
+      <title>EdTech Course Page Conversion UX in India: 7 Fixes That Lift Enrolments (2026)</title>
+      <link>https://designit.co.in/blog/edtech-course-page-conversion-ux-india/</link>
+      <guid isPermaLink="true">https://designit.co.in/blog/edtech-course-page-conversion-ux-india/</guid>
+      <pubDate>Mon, 09 Nov 2026 09:00:00 +0000</pubDate>
+      <description>EdTech course page conversion UX for India: 7 fixes for price, EMI, proof and checkout, plus the 2025-26 coaching-ad and dark-pattern rules.</description>
+    </item>
+    <item>
+      <title>SaaS Feature Adoption UX: 6 Fixes That Raise Usage (India 2026)</title>
+      <link>https://designit.co.in/blog/saas-feature-adoption-ux-india/</link>
+      <guid isPermaLink="true">https://designit.co.in/blog/saas-feature-adoption-ux-india/</guid>
+      <pubDate>Mon, 02 Nov 2026 09:00:00 +0000</pubDate>
+      <description>SaaS feature adoption UX: 6 fixes for discoverability, first use and AI features, plus the metrics to track. A playbook for B2B SaaS teams in India.</description>
+    </item>
+    <item>
+      <title>UPI Payment UX Design in India: How to Design Flows That Convert and Recover Failures</title>
+      <link>https://designit.co.in/blog/upi-payment-ux-design-india/</link>
+      <guid isPermaLink="true">https://designit.co.in/blog/upi-payment-ux-design-india/</guid>
+      <pubDate>Mon, 26 Oct 2026 09:00:00 +0000</pubDate>
+      <description>UPI payment UX design in India: intent vs collect, pending and failed states, 2025-26 NPCI rule changes and the 4 metrics to track.</description>
+    </item>
+    <item>
+      <title>PropTech Dashboard UX Design in Dubai: A Broker, Developer and Investor Guide (2026)</title>
+      <link>https://designit.co.in/blog/proptech-dashboard-ux-design-dubai/</link>
+      <guid isPermaLink="true">https://designit.co.in/blog/proptech-dashboard-ux-design-dubai/</guid>
+      <pubDate>Mon, 12 Oct 2026 09:00:00 +0000</pubDate>
+      <description>PropTech dashboard UX design in Dubai: role-based views for brokers, developers and investors, DLD compliance states, 2025 data and AED costs.</description>
+    </item>
+    <item>
+      <title>Off-Plan Property UX Design in Dubai: The 2026 Guide</title>
+      <link>https://designit.co.in/blog/off-plan-property-ux-design-dubai/</link>
+      <guid isPermaLink="true">https://designit.co.in/blog/off-plan-property-ux-design-dubai/</guid>
+      <pubDate>Mon, 05 Oct 2026 09:00:00 +0000</pubDate>
+      <description>Off-plan property UX design in Dubai: the buyer journey, payment-plan and escrow patterns, and costs in AED. A senior-led 2026 guide. Book a teardown.</description>
+    </item>
+    <item>
+      <title>EdTech App Design Cost in India (2026): What You Will Actually Pay</title>
+      <link>https://designit.co.in/blog/edtech-app-design-cost-india-2026/</link>
+      <guid isPermaLink="true">https://designit.co.in/blog/edtech-app-design-cost-india-2026/</guid>
+      <pubDate>Mon, 30 Nov 2026 09:00:00 +0000</pubDate>
+      <description>EdTech app design cost in India for 2026: ₹ ranges by scope, the 6 cost drivers, freelancer vs agency, and how to budget a learner app. Get a scoped quote.</description>
+    </item>
     <item>
       <title>UX Audit Checklist: What to Check, and in What Order</title>
       <link>https://designit.co.in/blog/ux-audit-checklist/</link>
