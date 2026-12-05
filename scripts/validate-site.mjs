@@ -10,6 +10,7 @@
  */
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -77,6 +78,14 @@ jsonldFails.forEach((f) => console.log(`    ${f}`));
 report("broken internal links ", broken);
 report("links costing a 308   ", hops);
 
-const failed = broken.size > 0 || hops.size > 0 || jsonldFails.length > 0;
+// Use GitHub’s immutable PR base, rather than a branch name or untrusted PR input.
+const discoverBase = process.env.GITHUB_EVENT_NAME === "pull_request"
+  ? JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8")).pull_request.base.sha
+  : process.env.DISCOVER_BASE;
+const discoverFailed = discoverBase
+  ? spawnSync("python3", ["scripts/seo/check_discover.py", "--base", discoverBase],
+      { cwd: ROOT, stdio: "inherit" }).status !== 0
+  : false;
+const failed = broken.size > 0 || hops.size > 0 || jsonldFails.length > 0 || discoverFailed;
 console.log(failed ? "\nFAIL" : "\nPASS — safe to deploy");
 process.exit(failed ? 1 : 0);
