@@ -301,8 +301,15 @@ function loadPosts() {
       ? rawTitle.slice(0, 57).replace(/\s+\S*$/, '') + '…'
       : rawTitle;
 
+    const featuredImage = data.featured_image || '';
+    if (featuredImage && (typeof featuredImage !== 'string' ||
+        !/^\/assets\/blog\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:jpe?g|png|webp)$/i.test(featuredImage))) {
+      throw new Error(`Invalid featured_image for ${slug}; use a local PNG, JPEG, or WebP under /assets/blog/.`);
+    }
+
     return {
       slug,
+      featuredImage,
       title: data.title || '',
       metaTitle: trimmedTitle,
       metaDescription: trimmedDesc,
@@ -731,6 +738,7 @@ ${filterScript}
 
 // ─── Generate blog post page ──────────────────────────────────────────────────
 function generateBlogPost(post, relatedPosts) {
+  const featured = post.featuredImage || post.thumbnail;
   const faqs = post.faqs.map((faq, i) => `
     <details class="faq-item" ${i === 0 ? 'open' : ''}>
       <summary>${faq.question}<span class="faq-icon">+</span></summary>
@@ -766,16 +774,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${post.metaTitle} | Designit</title>
   <meta name="description" content="${post.metaDescription}">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://designit.co.in/blog/${post.slug}/">
   <meta property="og:title" content="${post.metaTitle}">
   <meta property="og:description" content="${post.metaDescription}">
-  <meta property="og:image" content="https://designit.co.in${post.thumbnail}">
+  <meta property="og:image" content="https://designit.co.in${featured}">
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://designit.co.in/blog/${post.slug}/">
   <meta property="twitter:title" content="${post.metaTitle}">
   <meta property="twitter:description" content="${post.metaDescription}">
-  <meta property="twitter:image" content="https://designit.co.in${post.thumbnail}">
+  <meta property="twitter:image" content="https://designit.co.in${featured}">
   <link rel="canonical" href="https://designit.co.in/blog/${post.slug}/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -799,12 +808,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         "@id": "https://designit.co.in/blog/${post.slug}/#article",
         "headline": "${post.title.replace(/"/g, '\\"')}",
         "description": "${post.metaDescription.replace(/"/g, '\\"')}",
-        "image": {
-          "@type": "ImageObject",
-          "url": "https://designit.co.in${post.thumbnail}",
-          "width": 1200,
-          "height": 630
-        },
+        "image": "https://designit.co.in${featured}",
         "datePublished": "${post.date}",
         "dateModified": "${post.date}",
         "author": {
@@ -893,7 +897,7 @@ ${navbar('Blog')}
     <!-- Hero Image -->
     <div style="max-width:900px;margin:2rem auto 0;padding:0 1.5rem;">
       <div style="border-radius:20px;overflow:hidden;height:420px;">
-        <img src="${post.thumbnail}" alt="${post.title}" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
+        <img src="${featured}" alt="${post.title}" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
       </div>
     </div>
 
