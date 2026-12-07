@@ -207,7 +207,7 @@
       "type": "work",
       "id": "selected-work",
       "heading": "Selected work",
-      "intro": "Five client engagements. Open one for the problem, the process and the screens.",
+      "intro": "Explore the design decisions and screens behind an education platform, private-markets software and luxury property websites.",
       "items": [
         "adda247",
         "kelp-global",
@@ -235,7 +235,7 @@
         },
         {
           "title": "Named, published work",
-          "body": "18 case studies across Adda247, Kelp Global, Betacrew and the Omniyat portfolio."
+          "body": "See <a href=\"/projects/\">published project work</a> for Adda247, Kelp Global and the Omniyat portfolio."
         },
         {
           "title": "India-based, working globally",
@@ -380,16 +380,16 @@
           "10+"
         ],
         [
-          "Published case studies",
-          "16"
+          "Typical work",
+          "Product redesign, UX research and design systems"
         ],
         [
-          "Named client engagements",
-          "4"
+          "Platforms",
+          "Web and mobile"
         ],
         [
-          "Industries",
-          "7"
+          "Collaboration",
+          "India-based, working with international teams"
         ]
       ],
       "eyebrow": "At a glance"
@@ -397,7 +397,7 @@
     {
       "type": "html",
       "id": "career-note",
-      "html": "<p class=\"source-note\">Years of experience are the founder&rsquo;s, across previous roles. Designit Studio launched in 2026; every case study counted here is published on the <a href=\"/projects/\">Work</a> page.</p>"
+      "html": "<p class=\"source-note\">The experience figure refers to the founder’s design career, including previous roles.</p>"
     },
     {
       "type": "links",
