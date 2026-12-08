@@ -12,7 +12,9 @@
     "About 10 minutes"
   ],
   "subtitle": "Activation problems usually sit in a few specific places: signup, the path to first value, setup and the moments after. Answer each check and see where to start.",
-  "ctas": [],
+  "ctas": [
+    { "label": "Jump to the 25 checks", "href": "#checklist" }
+  ],
   "breadcrumb": [
     [
       "Home",
@@ -89,6 +91,13 @@
       "heading": "What causes SaaS onboarding drop-off?",
       "answer": "SaaS onboarding drop-off usually comes from asking for effort before showing value: long signups, setup that has to be finished before anything useful happens, empty screens with no next step, and no follow-up for users who stall.",
       "body": "Work through the checks with your own signup flow open, ideally as a new account. Our <a href=\"/blog/saas-onboarding-ux-best-practices-india/\">SaaS onboarding guide</a> explains the patterns behind each group."
+    },
+    {
+      "type": "answer",
+      "id": "worked-example",
+      "heading": "Example: calculate drop-off by step",
+      "answer": "In an illustrative seven-day cohort, 120 accounts sign up, 90 start setup, 45 complete setup and 30 share a first report.",
+      "body": "Setup completion is 45 of 90 (50%). Overall activation is 30 of 120 (25%). Investigate setup completion first, then compare like-for-like cohorts and pair the numbers with observed sessions."
     },
     {
       "type": "tool",
