@@ -156,4 +156,29 @@ for (const mode of ['standalone','modal']) {
   view.send.click();await flush();
   assert.equal(network.length,1);
 }
+{
+  // A legacy script may return true immediately in a mixed-cache session. It
+  // is not a receipt, and allowing another click could send the enquiry twice.
+  const {ctx}=context(()=>response(200,true));
+  let attempts=0;
+  ctx.designitSubmitLead=()=>{attempts++;return true;};
+  const view=setupStandalone(ctx);
+  view.send.click();await flush();
+  assert.equal(view.get('spDone').hidden,true);
+  assert.equal(view.send.disabled,true);
+  assert.match(view.get('spStatus').textContent,/couldn’t confirm delivery/);
+  view.send.click();await flush();
+  assert.equal(attempts,1);
+}
+{
+  const read=(file)=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+  const main=read('start-a-project/index.html'), contact=read('contact.html');
+  const startTags=[...main.matchAll(/<script defer src="\/(intake-form|start-project)\.js\?v=(\d+)"><\/script>/g)];
+  assert.deepEqual(startTags.map(m=>m[1]),['intake-form','start-project']);
+  assert.equal(contact.match(/<script defer src="\/intake-form\.js\?v=(\d+)"/)?.[1],startTags[0][2]);
+  const config=JSON.parse(read('vercel.json'));
+  const policies=config.headers.filter(h=>new RegExp('^'+h.source+'$').test('/intake-form.js'))
+    .flatMap(h=>h.headers).filter(h=>h.key.toLowerCase()==='cache-control').map(h=>h.value);
+  assert.deepEqual(policies,['public, max-age=0, must-revalidate']);
+}
 console.log('PASS: both form controls; delayed accept, explicit rejection and retry, unknown receipt and email fallback, offline, malformed body, timeout, double click, backup failure, consent, no analytics PII. All requests mocked.');

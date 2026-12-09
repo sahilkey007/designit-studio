@@ -86,6 +86,9 @@ const discoverFailed = discoverBase
   ? spawnSync("python3", ["scripts/seo/check_discover.py", "--base", discoverBase],
       { cwd: ROOT, stdio: "inherit" }).status !== 0
   : false;
-const failed = broken.size > 0 || hops.size > 0 || jsonldFails.length > 0 || discoverFailed;
+// Keep the enquiry acceptance contract in the same required CI gate as site links.
+const intakeFailed = spawnSync(process.execPath, ["scripts/test-intake-receipts.mjs"],
+  { cwd: ROOT, stdio: "inherit" }).status !== 0;
+const failed = broken.size > 0 || hops.size > 0 || jsonldFails.length > 0 || discoverFailed || intakeFailed;
 console.log(failed ? "\nFAIL" : "\nPASS — safe to deploy");
 process.exit(failed ? 1 : 0);
