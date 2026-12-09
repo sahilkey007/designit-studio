@@ -13,6 +13,18 @@
   var back = document.getElementById('spBack');
   var next = document.getElementById('spNext');
   var status = document.getElementById('spStatus');
+  var fallback = document.getElementById('spSendEmail');
+  // An older cached page can load the new script before the HTML refreshes.
+  if (!fallback) {
+    fallback = document.createElement('a');
+    fallback.href = 'mailto:contact@designit.co.in';
+    fallback.textContent = 'Email us instead';
+    fallback.hidden = true;
+    status.classList.remove('sr-only');
+    status.classList.add('pg-intro');
+    status.after(fallback);
+  }
+  var submitting = false, submitted = false, uncertain = false;
 
   function track(name, props) { if (typeof window.trackEvent === 'function') window.trackEvent(name, props || {}); }
   track('start_project', { landing: document.referrer ? 'internal_or_referral' : 'direct' });
@@ -82,6 +94,7 @@
     bar.style.width = Math.round(((i + 1) / total) * 100) + '%';
     back.hidden = i === 0;
     next.textContent = i === total - 1 ? 'Send' : 'Next';
+    next.disabled = uncertain && i === total - 1;
     if (i === total - 2) showRecommendation();
     var legend = steps[i].querySelector('legend, h2');
     if (legend && started) { legend.setAttribute('tabindex', '-1'); legend.focus(); }
@@ -90,16 +103,16 @@
   form.addEventListener('change', function () {
     if (!started) { started = true; track('form_start', { first_step: current + 1 }); }
   });
-  back.addEventListener('click', function () { if (current > 0) show(current - 1); });
+  back.addEventListener('click', function () { if (!submitting && !submitted && current > 0) show(current - 1); });
   next.addEventListener('click', function () {
-    if (!validStep(current)) return;
+    if (submitting || submitted || (uncertain && current === total - 1) || !validStep(current)) return;
     track('form_step_complete', { step: current + 1 });
     if (current < total - 1) { show(current + 1); return; }
     submit();
   });
   form.addEventListener('submit', function (e) { e.preventDefault(); next.click(); });
 
-  function submit() {
+  async function submit() {
     var answers = {
       goal: val('goal'), working_on: val('what'), stage: val('stage'), not_working: vals('pain').join(', '),
       needs: vals('need').join(', '), team_size: val('team'), timeline: val('timeline'), budget: val('budget')
@@ -107,19 +120,39 @@
     var rec = form.elements['recommendation'].value;
     var description = 'Goal: ' + answers.goal + ' | Working on: ' + answers.working_on + ' | Stage: ' + answers.stage +
       ' | Not working: ' + answers.not_working + ' | Needs: ' + answers.needs + ' | Team: ' + answers.team_size;
-    var ok = typeof window.designitSubmitLead === 'function' && window.designitSubmitLead({
-      fullName: text('fullName'), company: text('company'), website: text('website'), email: text('email'), phone: text('phone'),
-      projectType: rec, description: description, budget: answers.budget, timeline: answers.timeline,
-      source: 'start-a-project', anythingElse: 'Recommended engagement: ' + rec + (text('notes') ? ' | Notes: ' + text('notes') : '')
-    });
-    if (ok) {
+    submitting = true;
+    next.disabled = back.disabled = true;
+    steps[current].disabled = true;
+    fallback.hidden = true;
+    status.textContent = 'Sending your enquiry…';
+    var receipt = 'rejected';
+    try {
+      if (typeof window.designitSubmitLead === 'function') receipt = await window.designitSubmitLead({
+        fullName: text('fullName'), company: text('company'), website: text('website'), email: text('email'), phone: text('phone'),
+        projectType: rec, description: description, budget: answers.budget, timeline: answers.timeline,
+        source: 'start-a-project', anythingElse: 'Recommended engagement: ' + rec + (text('notes') ? ' | Notes: ' + text('notes') : '')
+      });
+    } catch (e) { receipt = 'uncertain'; }
+    if (['accepted', 'rejected', 'busy', 'uncertain'].indexOf(receipt) < 0) receipt = 'uncertain';
+    submitting = false;
+    steps[current].disabled = false;
+    uncertain = receipt === 'uncertain';
+    next.disabled = uncertain;
+    back.disabled = false;
+    if (receipt === 'accepted') {
+      submitted = true;
       form.hidden = true;
       document.getElementById('spDone').hidden = false;
       document.getElementById('spDoneRec').textContent = rec;
       status.textContent = 'Thank you. Your project details have been sent.';
+      var heading = document.getElementById('spDone').querySelector('h2');
+      if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus(); }
       track('form_submit', { recommendation: rec, timeline: answers.timeline, budget: answers.budget });
     } else {
-      status.textContent = 'Something went wrong sending the form. Please email contact@designit.co.in.';
+      status.textContent = uncertain ? 'We couldn’t confirm delivery. To avoid sending twice, please email us instead.' :
+        'We couldn’t send your enquiry. Your answers are still here. Try again or email us.';
+      fallback.hidden = false;
+      if (uncertain) fallback.focus(); else next.focus();
     }
   }
 
