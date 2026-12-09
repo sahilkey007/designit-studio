@@ -19,3 +19,5 @@ e1b8851   # self-hosted Inter font (technical)
 69069a2   # Designit design system applied site-wide (style only)
 ca52a43   # premium/conversion pass: glass layers, dock, CTA band (style + home sections)
 544d1fb   # DesignRush reviews widget in the footer (chrome only)
+
+6a685e9f4cc61991712a6e47325c96bad1cbd430   # intake-form.js v5 cache key only; no page content changed

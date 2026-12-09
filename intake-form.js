@@ -170,6 +170,8 @@
 
                     /* Footer (nav buttons) */
                     '<div class="intake-footer" id="intakeFooter">' +
+                        '<p id="intakeSendStatus" role="status" aria-live="polite" style="flex:0 0 100%;margin:0" hidden></p>' +
+                        '<a id="intakeSendEmail" href="mailto:contact@designit.co.in" hidden>Email us instead</a>' +
                         '<button type="button" class="intake-btn-back hidden" id="intakeBtnBack">\u2190 Back</button>' +
                         '<button type="button" class="intake-btn-next" id="intakeBtnNext">Continue \u2192</button>' +
                     '</div>' +
@@ -215,6 +217,7 @@
         }
 
         footer.style.display = 'flex';
+        footer.style.flexWrap = 'wrap';
 
         /* Back button visibility */
         if (idx <= 1) {
@@ -224,6 +227,7 @@
         }
 
         /* Next button text */
+        btnNext.disabled = modalUncertain && idx === 3;
         if (idx === 3) {
             btnNext.textContent = 'Submit \u2192';
             btnNext.className = 'intake-btn-submit';
@@ -359,7 +363,7 @@
        are hashed client-side by the pixel and tie the event to a real
        person instead of just ip/ua/fbp. Also relays the same event_id to
        our own Conversions API endpoint for server-side dedup. */
-    function trackMetaLead() {
+    function trackMetaLead(formData) {
         if (typeof fbq !== 'function') return;
 
         var eventId = makeEventId();
@@ -411,7 +415,7 @@
         }).catch(function () { /* silent fail — never break UX */ });
     }
 
-    function saveLeadToSupabase() {
+    function saveLeadToSupabase(formData) {
         var lead = {
             full_name:       formData.fullName      || null,
             company:         formData.company        || null,
@@ -437,7 +441,9 @@
                 'Prefer': 'return=minimal'
             },
             body: JSON.stringify(lead)
-        }).catch(function (err) { console.error('Supabase lead save failed:', err); });
+        }).then(function (response) {
+            if (!response.ok) console.error('Lead backup returned HTTP', response.status);
+        }).catch(function () { console.error('Lead backup could not be confirmed'); });
     }
 
     /* Organic lead attribution (blueprint SEO-010). The leads table has no attribution columns, and an
@@ -455,61 +461,71 @@
         return parts.join(' | ');
     }
 
-    function submitForm() {
+    /* An accepted email is authoritative. Backup and analytics run once, only afterwards.
+       A timeout or invalid response is not proof of rejection; do not resubmit it. */
+    var submissionInFlight = false;
+    var modalSending = false;
+    var modalUncertain = false;
+
+    async function submitForm(input) {
+        if (!input || !input.email) return 'rejected';
+        if (submissionInFlight) return 'busy';
+        if (navigator.onLine === false) return 'rejected';
+        submissionInFlight = true;
+        var formData = Object.assign({}, input);
+        var timer;
         try {
-            if ((formData.anythingElse || '').indexOf('Landing page:') === -1) {
+            var controller = new AbortController();
+            try {
                 formData.anythingElse = (formData.anythingElse ? formData.anythingElse + ' | ' : '') + attribution();
-            }
-        } catch (e) {}
-
-        /* 1. Save to Supabase leads table */
-        saveLeadToSupabase();
-
-        /* 2. Fire analytics event */
-        if (typeof window.trackEvent === 'function') {
-            window.trackEvent('form_submitted', {
-                project_type: formData.projectType,
-                budget:       formData.budget,
-                timeline:     formData.timeline,
-                source:       formData.source
+            } catch (e) {}
+            var payload = Object.assign({}, formData, {
+                access_key: '47d61ba4-4432-4e45-930e-9888feb0e34f',
+                subject: '🚀 New Lead: ' + (formData.fullName || 'Unknown') + ' — ' + (formData.projectType || 'Project Inquiry'),
+                from_name: 'Designit Website',
+                replyto: formData.email
             });
+
+            var receipt = await Promise.race([
+                (async function () {
+                    var response = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify(payload),
+                        signal: controller.signal
+                    });
+                    var data = await response.json();
+                    if (response.ok && data && data.success === true) return 'accepted';
+                    if (response.status < 500 && data && data.success === false) return 'rejected';
+                    return 'uncertain';
+                })(),
+                new Promise(function (resolve) {
+                    timer = setTimeout(function () { controller.abort(); resolve('uncertain'); }, 12000);
+                })
+            ]);
+            if (receipt !== 'accepted') return receipt;
+            try { saveLeadToSupabase(formData); } catch (e) { console.error('Lead backup could not be started'); }
+            try {
+                if (typeof window.trackEvent === 'function') {
+                    window.trackEvent('form_submitted', {
+                        project_type: formData.projectType, budget: formData.budget,
+                        timeline: formData.timeline, source: formData.source
+                    });
+                }
+            } catch (e) {}
+            try { trackMetaLead(formData); } catch (e) {}
+            try {
+                if (localStorage.getItem('dsn_consent') === 'granted' && typeof gtag === 'function') {
+                    gtag('event', 'generate_lead', { lead_type: 'project_enquiry', method: 'web3forms' });
+                }
+            } catch (e) {}
+            return 'accepted';
+        } catch (e) {
+            return 'uncertain';
+        } finally {
+            clearTimeout(timer);
+            submissionInFlight = false;
         }
-
-        /* 2b. Fire the real Meta Lead conversion (pixel + Conversions API) */
-        trackMetaLead();
-
-        /* 3. Send email via Web3Forms */
-        var payload = Object.assign({}, formData, {
-            access_key: '47d61ba4-4432-4e45-930e-9888feb0e34f',
-            subject: '🚀 New Lead: ' + (formData.fullName || 'Unknown') + ' — ' + (formData.projectType || 'Project Inquiry'),
-            from_name: 'Designit Website',
-            replyto: formData.email
-        });
-
-        fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(payload)
-        })
-        .then(function(res) { return res.json(); })
-        .then(function(data) {
-            if (data.success) {
-                // GA4 conversion candidate: emit only after Web3Forms confirms receipt.
-                // Do not send names, emails, phone numbers or free-text form responses.
-                // Consent Mode must already have granted analytics_storage.
-                try {
-                    if (localStorage.getItem('dsn_consent') === 'granted' && typeof gtag === 'function') {
-                        gtag('event', 'generate_lead', { lead_type: 'project_enquiry', method: 'web3forms' });
-                    }
-                } catch (err) { /* analytics must never interrupt the submission */ }
-                console.log('Lead submitted successfully:', formData.email);
-            } else {
-                console.error('Web3Forms error:', data.message);
-            }
-        })
-        .catch(function(err) {
-            console.error('Form submission failed:', err);
-        });
     }
 
     /* ---------- event binding ---------- */
@@ -553,15 +569,42 @@
         });
 
         /* Next / Submit */
-        document.getElementById('intakeBtnNext').addEventListener('click', function () {
-            if (!validateStep(currentStep)) return;
+        document.getElementById('intakeBtnNext').addEventListener('click', async function () {
+            if (modalSending || (modalUncertain && currentStep === 3) || !validateStep(currentStep)) return;
             if (typeof window.trackEvent === 'function') {
                 window.trackEvent('form_step_complete', { step: currentStep });
             }
             if (currentStep === 3) {
-                submitForm();
-                currentStep = 4;
-                showStep(currentStep);
+                var next = document.getElementById('intakeBtnNext');
+                var back = document.getElementById('intakeBtnBack');
+                var status = document.getElementById('intakeSendStatus');
+                var email = document.getElementById('intakeSendEmail');
+                var activeStep = overlayEl.querySelector('.intake-step[data-step="3"]');
+                var fields = Array.prototype.slice.call(activeStep.querySelectorAll('input:not([disabled]), textarea:not([disabled]), button:not([disabled]), select:not([disabled])'));
+                modalSending = true;
+                next.disabled = back.disabled = true;
+                fields.forEach(function (field) { field.disabled = true; });
+                status.hidden = false;
+                status.textContent = 'Sending your enquiry…';
+                email.hidden = true;
+                var receipt = await submitForm(formData);
+                modalSending = false;
+                fields.forEach(function (field) { field.disabled = false; });
+                modalUncertain = receipt === 'uncertain';
+                next.disabled = modalUncertain;
+                back.disabled = false;
+                if (receipt === 'accepted') {
+                    status.textContent = '';
+                    status.hidden = true;
+                    currentStep = 4;
+                    showStep(currentStep);
+                    document.getElementById('intakeBtnCloseDone').focus();
+                } else {
+                    status.textContent = modalUncertain ? 'We couldn’t confirm delivery. To avoid sending twice, please email us instead.' :
+                        'We couldn’t send your enquiry. Your answers are still here. Try again or email us.';
+                    email.hidden = false;
+                    if (modalUncertain) email.focus(); else next.focus();
+                }
             } else {
                 currentStep++;
                 showStep(currentStep);
@@ -609,8 +652,10 @@
     /* ---------- open / close ---------- */
 
     window.openIntakeForm = function () {
+        if (modalSending) return;
         /* Reset state */
         currentStep = 0;
+        modalUncertain = false;
         formData = {
             fullName: '',
             company: '',
@@ -635,6 +680,8 @@
             bindEvents();
         }
 
+        document.getElementById('intakeSendStatus').hidden = true;
+        document.getElementById('intakeSendEmail').hidden = true;
         /* Sync & show */
         syncInputs();
         syncGridSelections();
@@ -665,17 +712,14 @@
        event (pixel + Conversions API, only if the consent gate has loaded fbq) and the Web3Forms email.
        Accepts the same field names as formData. */
     window.designitSubmitLead = function (data) {
-        formData = Object.assign({
+        return submitForm(Object.assign({
             fullName: '', company: '', website: '', email: '', phone: '', projectType: '',
             description: '', referenceLinks: '', budget: '', timeline: '', source: '', anythingElse: ''
-        }, data || {});
-        if (!formData.email) return false;
-        submitForm();
-        return true;
+        }, data || {}));
     };
 
     window.closeIntakeForm = function () {
-        if (!overlayEl) return;
+        if (!overlayEl || modalSending) return;
         overlayEl.classList.remove('active');
         document.body.style.overflow = '';
 
