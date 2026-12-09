@@ -1,4 +1,6 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 
@@ -176,6 +178,20 @@ for (const mode of ['standalone','modal']) {
   const startTags=[...main.matchAll(/<script defer src="\/(intake-form|start-project)\.js\?v=(\d+)"><\/script>/g)];
   assert.deepEqual(startTags.map(m=>m[1]),['intake-form','start-project']);
   assert.equal(contact.match(/<script defer src="\/intake-form\.js\?v=(\d+)"/)?.[1],startTags[0][2]);
+  const root=fileURLToPath(new URL('../',import.meta.url));
+  function checkIntakeVersions(dir) {
+    for (const entry of readdirSync(dir,{withFileTypes:true})) {
+      if (entry.name.startsWith('.') || entry.name === 'node_modules') continue;
+      const path=join(dir,entry.name);
+      if (entry.isDirectory()) { checkIntakeVersions(path); continue; }
+      if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
+      const file=relative(root,path);
+      for (const [,url] of read(file).matchAll(/<script\b[^>]*\bsrc=["'](\/intake-form\.js[^"']*)["']/g)) {
+        assert.equal(url,'/intake-form.js?v='+startTags[0][2],file+' uses a stale enquiry script');
+      }
+    }
+  }
+  checkIntakeVersions(root);
   const config=JSON.parse(read('vercel.json'));
   const policies=config.headers.filter(h=>new RegExp('^'+h.source+'$').test('/intake-form.js'))
     .flatMap(h=>h.headers).filter(h=>h.key.toLowerCase()==='cache-control').map(h=>h.value);
