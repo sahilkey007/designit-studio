@@ -178,6 +178,23 @@ function main() {
       dirty = true;
       if (check) {
         console.log(`OUT OF DATE: ${path.relative(ROOT, file)}`);
+        // Report exact per-URL metadata differences without relaxing the gate.
+        const blocks = (value) => new Map([...((value || '').matchAll(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g))].map(m => [m[1], m[0]]));
+        const actualBlocks = blocks(current);
+        const expectedBlocks = blocks(xml);
+        for (const [url, expected] of expectedBlocks) {
+          const actual = actualBlocks.get(url);
+          if (actual !== expected) {
+            console.error('EXPECTED:', expected);
+            console.error('ACTUAL:', actual || '(missing)');
+          }
+        }
+        for (const url of actualBlocks.keys()) {
+          if (!expectedBlocks.has(url)) console.error('EXTRA:', url);
+        }
+        if (current && current !== xml && [...expectedBlocks].every(([url, block]) => actualBlocks.get(url) === block) && actualBlocks.size === expectedBlocks.size) {
+          console.error('URL blocks match; inspect ordering, whitespace or XML wrapper.');
+        }
       } else {
         fs.writeFileSync(file, xml, 'utf8');
         console.log(`✓ ${path.relative(ROOT, file)} (${count} urls)`);
