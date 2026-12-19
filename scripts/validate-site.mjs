@@ -49,6 +49,12 @@ for (const file of files) {
   }
 
   for (const [, href] of src.matchAll(/href="(\/[^"#?]*)"/g)) {
+    // Downloadable worksheets are direct files, not clean-URL HTML routes.
+    // Check they exist instead of silently skipping the reference.
+    if (/\.csv$/i.test(href)) {
+      if (!existsSync(join(ROOT, href.slice(1)))) broken.set(href, (broken.get(href) ?? 0) + 1);
+      continue;
+    }
     if (ASSET.test(href)) continue;
     const bare = href.replace(/^\//, "").replace(/\/$/, "");
     const resolves =
