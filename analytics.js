@@ -124,7 +124,15 @@
         var a = e.target.closest && e.target.closest('a[href]');
         if (!a) return;
         var href = a.getAttribute('href') || '';
-        if (/calendly\.com/.test(href)) send('schedule_call', { href: href, label: (a.textContent || '').trim().slice(0, 80) });
+        if (/^https:\/\/(?:www\.)?calendly\.com\//i.test(href) && hasConsent()) {
+            // The contact dock already sends schedule_call through main.js.
+            var dockCall = a.matches('.dock-i[data-ch="call"]');
+            if (!dockCall) send('schedule_call', { href: href, label: (a.textContent || '').trim().slice(0, 80) });
+            // An outbound click indicates intent only. Never send the URL or invitee details.
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', 'booking_link_click', { placement: dockCall ? 'contact_dock' : 'page' });
+            }
+        }
         if (/\.pdf($|\?)/i.test(href) || a.hasAttribute('download')) send('asset_download', { href: href });
     });
 
