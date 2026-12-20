@@ -133,6 +133,11 @@
                 window.gtag('event', 'booking_link_click', { placement: dockCall ? 'contact_dock' : 'page' });
             }
         }
+        // Measure intent separately from GA4 file_download and completed enquiries.
+        if (href === '/resources/ux-audit-checklist/ux-audit-48-check-worksheet.csv' && a.hasAttribute('download') &&
+            !e.defaultPrevented && hasConsent() && typeof window.gtag === 'function') {
+            window.gtag('event', 'worksheet_download_click', { worksheet_id: 'ux_audit_48' });
+        }
         if (/\.pdf($|\?)/i.test(href) || a.hasAttribute('download')) send('asset_download', { href: href });
     });
 
