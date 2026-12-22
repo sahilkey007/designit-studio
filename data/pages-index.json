@@ -2371,6 +2371,74 @@
     ],
     "file": "resources/saas-onboarding-friction-checklist/index.html"
   },
+  "/resources/saas-ux-audit-sample-report/": {
+    "url": "/resources/saas-ux-audit-sample-report/",
+    "pageType": "resource",
+    "metaTitle": "SaaS UX Audit Sample Report (Illustrative) | Designit",
+    "metaDescription": "See what a SaaS UX audit report contains: annotated screens, severity ratings, a prioritised fix list and measurement criteria. An illustrative sample.",
+    "h1": "What a SaaS UX audit report looks like",
+    "primaryKeyword": "saas ux audit sample report",
+    "secondaryKeywords": [
+      "ux audit report example",
+      "ui ux audit service for saas companies"
+    ],
+    "searchIntent": "commercial",
+    "businessIntent": "Sample deliverable for the UX audit service",
+    "funnelStage": "evaluation / buying",
+    "audience": [
+      "SaaS founders",
+      "Heads of product"
+    ],
+    "topicCluster": "UX Audit",
+    "pillarPage": "/services/ux-audit/",
+    "parentTopic": "ux audit",
+    "author": "Designit",
+    "updatedAt": "2026-12-23",
+    "schemaType": "WebPage",
+    "evidenceIds": [
+      "EV-PROCESS-AUDIT"
+    ],
+    "relatedServices": [
+      "/services/ux-audit/"
+    ],
+    "cta": {
+      "heading": "Want this for your product?",
+      "body": "Tell us which journey is not working. We agree the scope in writing before any work starts.",
+      "buttons": [
+        {
+          "label": "Request a UX audit",
+          "href": "/start-a-project/",
+          "event": "start_project"
+        },
+        {
+          "label": "About the UX audit service",
+          "href": "/services/ux-audit/"
+        }
+      ]
+    },
+    "conversionEvent": "start_project",
+    "refreshInterval": "quarterly",
+    "priority": "P1",
+    "action": "CREATE",
+    "h2s": [
+      "About this sample",
+      "How severity is rated",
+      "Findings summary",
+      "Annotated findings",
+      "Suggested sequence",
+      "What an audit cannot tell you on its own"
+    ],
+    "faq": [],
+    "internalLinks": [
+      "/",
+      "/blog/ux-audit-checklist/",
+      "/resources/",
+      "/services/ux-audit/",
+      "/services/ux-research/",
+      "/start-a-project/"
+    ],
+    "file": "resources/saas-ux-audit-sample-report/index.html"
+  },
   "/resources/ux-audit-checklist/": {
     "url": "/resources/ux-audit-checklist/",
     "pageType": "tool",

@@ -56,6 +56,13 @@
       "heading": "Tools and checklists",
       "items": [
         {
+          "kicker": "Sample deliverable",
+          "title": "SaaS UX audit sample report",
+          "body": "An illustrative audit report with annotated screens, severity ratings and a prioritised fix list.",
+          "href": "/resources/saas-ux-audit-sample-report/",
+          "more": "View the sample"
+        },
+        {
           "kicker": "Interactive",
           "title": "UX audit checklist",
           "body": "48 checks in 10 groups. Score your product as you go and get the first things to fix.",

@@ -173,6 +173,7 @@
       "heading": "UX audit examples",
       "intro": "See how findings are written, scored and turned into work.",
       "items": [
+        {"title": "SaaS UX audit sample report", "body": "An illustrative report on a fictional product: annotated screens, severity ratings, a prioritised fix list and how each change would be measured.", "href": "/resources/saas-ux-audit-sample-report/", "more": "See the sample report"},
         {"title": "Example findings, scored on impact and effort", "body": "A worked table of audit findings and how each one is prioritised, inside our UX audit checklist.", "href": "/blog/ux-audit-checklist/", "more": "See the examples"},
         {"title": "What to expect from a UI/UX audit", "body": "What a website audit covers in detail and what you should receive at the end.", "href": "/blog/ui-ux-audit-for-website-india/", "more": "Read the guide"},
         {"title": "Landing page conversion audits", "body": "How we audit a single high-intent page and what usually turns up.", "href": "/blog/landing-page-conversion-audit-services-india/", "more": "Read the guide"}
