@@ -46,7 +46,7 @@
   "pillarPage": "/services/ux-audit/",
   "parentTopic": "UX Audit",
   "author": "Designit",
-  "updatedAt": "2026-10-05",
+  "updatedAt": "2026-12-19", "metaModifiedAt": "2026-10-05",
   "schemaType": "WebPage",
   "evidenceIds": [
     "EV-PROCESS-AUDIT"
@@ -82,6 +82,7 @@
       }
     ]
   },
+  "analyticsVersion": 4,
   "sections": [
     {
       "type": "answer",
@@ -90,10 +91,12 @@
       "answer": "Walk your core journeys (signup, activation, the main workflow, checkout or upgrade) as a first-time user would, and answer each check honestly for what happens today, not what the team intends.",
       "body": "Every check maps to the explained version in our <a href=\"/blog/ux-audit-checklist/\">UX audit checklist guide</a>, which covers why each one matters and how to rank what you find. Do it with the screens open, ideally on a phone as well as a laptop."
     },
+    {"type": "html", "id": "prioritise-ux-audit-findings", "heading": "Which UX audit findings should you fix first?", "ground": "light", "html": "<div class=\"answer-block\"><p class=\"answer\">Prioritise problems that block a user's core task, affect many people, or create significant business risk. A checklist score is a starting point for discussion, not a substitute for task data or usability evidence.</p><p>For each failed check, note the affected journey, the user role, how often it occurs, how serious the outcome is, and what evidence supports it. Then separate critical blockers from improvements that would be helpful but not urgent.</p></div>\n            <ol class=\"steps\">\n                <li class=\"step\"><h3>Record the symptom and evidence</h3><p>Capture the screen, step, user goal and observable failure. If the issue is inferred rather than witnessed, mark it as a hypothesis to test.</p></li>\n                <li class=\"step\"><h3>Rank impact before effort</h3><p>Start with accessibility blockers, failed core workflows and broken recovery states. Consider frequency, user impact and business consequence; then estimate implementation effort with engineering.</p></li>\n                <li class=\"step\"><h3>Validate the smallest useful fix</h3><p>Set a before-and-after measure such as task completion, error frequency or first-value activation. Use a small usability check to test the revised flow before a broad redesign.</p></li>\n            </ol>\n            <div class=\"answer-block\"><p><strong>For SaaS teams:</strong> If the failed checks cluster around signup, initial setup and empty states, use the <a href=\"/resources/saas-onboarding-friction-checklist/\">25-check SaaS onboarding checklist</a> to isolate the first-value journey. For a scoped review backed by evidence, see <a href=\"/services/ux-audit/\">Designit's UX audit service</a>.</p></div>"},
     {
       "type": "tool",
       "id": "checklist",
       "tool": "ux-audit-checklist",
+      "before": "<div class=\"answer-block\" style=\"margin:1.25rem 0 1.5rem\">\n                <p><strong>Need to share findings with your product or engineering team?</strong> Download the same 48 checks as a free, editable CSV worksheet. It includes columns for your answer, evidence, impact, owner, proposed fix and validation metric. No account or email required.</p>\n                <p><a href=\"/resources/ux-audit-checklist/ux-audit-48-check-worksheet.csv\" download=\"designit-ux-audit-48-check-worksheet.csv\" style=\"color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:700\">Download the 48-check UX audit worksheet (CSV) ↓</a></p>\n                <p style=\"font-size:.9rem;opacity:.75\">Please credit Designit Studio and link to this resource when sharing it with others. This worksheet is a self-assessment aid, not a substitute for usability research.</p>\n            </div>",
       "name": "UX audit checklist",
       "heading": "The checklist: 48 checks",
       "intro": "Answer each check for your product as it is today. Your score and a short start-here list update as you go.",

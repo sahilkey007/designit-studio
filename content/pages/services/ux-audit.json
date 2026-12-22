@@ -108,8 +108,10 @@
         {"title": "Conversion analysis", "body": "Where you have GA4, Hotjar, Clarity or similar, we tie observed friction to actual drop-off, so a finding is backed by a number rather than an assertion."}
       ]
     },
+    {"type": "html", "id": "saas-ux-audit-scope", "heading": "What does a B2B SaaS UX audit cover?", "html": "<div class=\"answer-block\"><p class=\"answer\">For B2B SaaS teams, a UX audit examines the workflows people rely on to get work done: first-time setup, navigation, role permissions, dashboards, data-heavy tasks, error recovery and upgrade or demo journeys. The scope is defined around the product's most important user roles and tasks, not an arbitrary number of screens.</p><p>We look for friction using task walkthroughs, observed usability evidence and product analytics where available. Findings are documented as testable problems, with the affected workflow, severity, evidence and a suggested next step. If there is not enough evidence to establish a cause, we label it as a hypothesis rather than a confirmed conversion issue.</p></div>\n            <div class=\"card-grid\"><div class=\"card\"><h3>For SaaS founders</h3><div class=\"card-body\"><p>Understand where new accounts stall before first value and whether the product's core job is clear. Use our <a href=\"/resources/saas-onboarding-friction-checklist/\">25-check onboarding diagnostic</a> for a first pass.</p></div></div><div class=\"card\"><h3>For product and engineering teams</h3><div class=\"card-body\"><p>Prioritise usability fixes in dense workflows, permissions, dashboards, empty states and handoffs. Start with the <a href=\"/resources/ux-audit-checklist/\">48-check UX audit scorecard</a> for a structured review.</p></div></div><div class=\"card\"><h3>For redesign decisions</h3><div class=\"card-body\"><p>Separate changes that unblock key tasks from broader structural redesign. Where the issue spans multiple modules, explore our <a href=\"/services/saas-product-design/\">B2B SaaS product design</a> service.</p></div></div></div>"},
     {
       "type": "cards", "id": "what-you-receive",
+      "ground": "dark",
       "heading": "What you receive",
       "intro": "The deliverable is designed to go straight into your backlog.",
       "items": [
@@ -174,7 +176,7 @@
       "intro": "See how findings are written, scored and turned into work.",
       "items": [
         {"title": "SaaS UX audit sample report", "body": "An illustrative report on a fictional product: annotated screens, severity ratings, a prioritised fix list and how each change would be measured.", "href": "/resources/saas-ux-audit-sample-report/", "more": "See the sample report"},
-        {"title": "Example findings, scored on impact and effort", "body": "A worked table of audit findings and how each one is prioritised, inside our UX audit checklist.", "href": "/blog/ux-audit-checklist/", "more": "See the examples"},
+        {"title": "Example findings, scored on impact and effort", "body": "A worked table of audit findings and how each one is prioritised, inside our UX audit checklist.", "href": "/blog/ux-audit-checklist/#rank-audit-findings", "more": "See the examples"},
         {"title": "What to expect from a UI/UX audit", "body": "What a website audit covers in detail and what you should receive at the end.", "href": "/blog/ui-ux-audit-for-website-india/", "more": "Read the guide"},
         {"title": "Landing page conversion audits", "body": "How we audit a single high-intent page and what usually turns up.", "href": "/blog/landing-page-conversion-audit-services-india/", "more": "Read the guide"}
       ]

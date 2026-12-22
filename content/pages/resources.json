@@ -1,5 +1,5 @@
 {
-  "url": "/resources/",
+  "url": "/resources/", "shellIndent": 4,
   "file": "resources/index.html",
   "pageType": "hub",
   "action": "CREATE",
@@ -13,13 +13,7 @@
     "Tools"
   ],
   "subtitle": "Practical tools and guides you can use without hiring anyone: run a first-pass UX audit, scope a project, or understand what design work costs.",
-  "ctas": [
-    {
-      "label": "Get the UX audit checklist",
-      "href": "/blog/ux-audit-checklist/",
-      "event": "asset_open"
-    }
-  ],
+  "ctas": [{"label": "Use the free UX audit tool", "href": "/resources/ux-audit-checklist/", "event": "asset_open"}, {"label": "Download 48-check worksheet (CSV)", "href": "/resources/ux-audit-checklist/ux-audit-48-check-worksheet.csv", "download": "designit-ux-audit-48-check-worksheet.csv"}],
   "breadcrumb": [
     [
       "Home",
@@ -35,7 +29,7 @@
   "funnelStage": "problem-aware",
   "topicCluster": "Resources",
   "author": "Designit",
-  "updatedAt": "2026-10-05",
+  "updatedAt": "2026-12-20", "metaModifiedAt": "2026-10-05", "visibleUpdatedAt": "2026-10-05",
   "schemaType": "CollectionPage",
   "itemList": [
     [
@@ -54,6 +48,7 @@
       "type": "links",
       "id": "tools-and-checklists",
       "heading": "Tools and checklists",
+      "intro": "Original, free resources that product teams can cite, reuse and share. No account or email is required for the interactive UX audit or its editable worksheet.",
       "items": [
         {
           "kicker": "Sample deliverable",
@@ -65,7 +60,7 @@
         {
           "kicker": "Interactive",
           "title": "UX audit checklist",
-          "body": "48 checks in 10 groups. Score your product as you go and get the first things to fix.",
+          "body": "48 checks across core journeys, accessibility and usability. Self-score online or download the ungated worksheet for your team.",
           "href": "/resources/ux-audit-checklist/",
           "more": "Score your product"
         },

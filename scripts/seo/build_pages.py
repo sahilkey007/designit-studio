@@ -63,7 +63,8 @@ def cta_button(c, primary=True):
     href = c.get("href", "/start-a-project/")
     ev = f' data-track="{a(c["event"])}"' if c.get("event") else ""
     ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
-    return f'<a href="{a(href)}" class="{cls}"{ev}{ext}>{c["label"]}</a>'
+    dl = f' download="{a(c["download"])}"' if c.get("download") else ""
+    return f'<a href="{a(href)}" class="{cls}"{ev}{ext}{dl}>{c["label"]}</a>'
 
 def breadcrumbs_html(crumbs):
     items = []
@@ -83,7 +84,7 @@ def hero(p):
             {f'<div class="hero-pills reveal">{pills}</div>' if pills else ''}
             <h1 class="gradient-text reveal">{p["h1"]}</h1>
             <p class="subtitle reveal">{p["subtitle"]}</p>
-            {f'<div class="hero-ctas reveal">{btns}</div>' if btns else ''}
+            {f'<div class="hero-ctas reveal">{btns}</div>' if btns else ''}{p.get("heroTrail", "")}
         </div>
     </section>
 '''
@@ -273,6 +274,7 @@ def r_tool(s):
              '<div class="ct-actions" hidden><button type="button" class="btn btn-sm" data-act="copy">Copy results</button>'
              '<button type="button" class="btn btn-sm" data-act="print">Print</button>'
              '<button type="button" class="btn btn-sm" data-act="reset">Start again</button></div></div></form>')
+    if s.get("before"): inner = s["before"] + "\n            " + inner
     return sec(s, inner)
 
 # ---------------------------------------------------------------- case-study template
@@ -589,21 +591,29 @@ def faq_block(p):
     </section>
 '''
 
+QUICK_BRIEF = read(os.path.join(COMP, "quick-brief.html"))
+QUICK_BRIEF_CSS = read(os.path.join(COMP, "quick-brief.css"))
+
 def cta_section(p):
     c = p.get("cta")
     if not c: return ""
     btns = "".join(cta_button(b, i == 0) for i, b in enumerate(c.get("buttons", [])))
+    anchor, form = "", ""
+    q = p.get("quickBrief")  # inline short enquiry form (quick-brief.js), an alternative to the full project brief
+    if q:
+        anchor = 'id="quick-review" style="scroll-margin-top:8rem" '
+        form = "\n            \n" + QUICK_BRIEF.replace("{{SOURCE}}", a(q["source"])).replace("{{QUESTION}}", q["question"]).rstrip("\n")
     return f'''    <section class="geo-cta-section">
         <div class="container">
-            <h2 class="gradient-text reveal">{c["heading"]}</h2>
-            <p class="reveal">{c["body"]}</p>
-            <div class="hero-ctas reveal">{btns}</div>
+            <h2 {anchor}class="gradient-text reveal">{c["heading"]}</h2>
+            <p class="reveal">{c["body"]}</p>{form}
+{"" if q else "            "}<div class="hero-ctas reveal">{btns}</div>
         </div>
     </section>
 '''
 
 def page_meta(p):
-    bits = [f'Last updated {fmt_date(p["updatedAt"])}']
+    bits = [f'Last updated {fmt_date(p.get("visibleUpdatedAt") or p["updatedAt"])}']
     if p.get("reviewer"): bits.append(f'Reviewed by {p["reviewer"]}')
     return f'    <p class="page-meta">{" &middot; ".join(bits)}</p>\n'
 
@@ -679,7 +689,7 @@ def jsonld(p, url):
     graph.append(webpage)
     if p.get("faq"):
         graph.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
-            {"@type": "Question", "name": plain(f["q"]), "acceptedAnswer": {"@type": "Answer", "text": plain(f["a"])}} for f in p["faq"]]})
+            {"@type": "Question", "name": plain(f["q"]), "acceptedAnswer": {"@type": "Answer", "text": plain(f.get("schemaA") or f["a"])}} for f in p["faq"]]})
     return ('    <!-- Structured Data -->\n    <script type="application/ld+json">\n'
             + json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False) + "\n    </script>")
 
@@ -746,7 +756,7 @@ def build(spec_path):
     rel = os.path.relpath(out_path(p), ROOT)
     html_out = (SHELL.replace("{{SEO_HEAD}}", seo_head(p, url))
                      .replace("{{JSONLD}}", jsonld(p, url))
-                     .replace("{{MODIFIED_META}}", f'<meta property="article:modified_time" content="{p["updatedAt"]}T00:00:00Z">')
+                     .replace("{{MODIFIED_META}}", f'<meta property="article:modified_time" content="{p.get("metaModifiedAt") or p["updatedAt"]}T00:00:00Z">')
                      .replace("{{PAGE_CSS}}", PAGE_CSS + p.get("css", "") + (TOOL_CSS if any(x["type"] == "tool" for x in p.get("sections", [])) else "")
                                + (CASE_CSS if p.get("template") in ("casestudy", "client") or any(x["type"] == "casegrid" for x in p.get("sections", [])) else ""))
                      .replace("{{NAV}}", nav_for(rel))
@@ -756,7 +766,13 @@ def build(spec_path):
         html_out = html_out.replace('<main id="main" tabindex="-1">', f'<main id="main" tabindex="-1" data-cluster="{a(p["topicCluster"])}">', 1)
     if p.get("scripts"):
         tags = "".join(f'    <script defer src="{a(src)}"></script>\n' for src in p["scripts"])
-        html_out = html_out.replace("</body>", tags + "</body>", 1)
+        html_out = html_out.replace("<!-- ui:js:start -->", tags + "<!-- ui:js:start -->", 1)
+    if p.get("quickBrief"):
+        html_out = html_out.replace("</head>", f"<style>\n{QUICK_BRIEF_CSS}</style>\n</head>", 1)
+    if p.get("analyticsVersion"):
+        html_out = html_out.replace("/analytics.js?v=3", f'/analytics.js?v={p["analyticsVersion"]}', 1)
+    if p.get("shellIndent"):  # some live pages carry extra indentation left by repeated apply_ds.py runs
+        html_out = re.sub(r"(?m)^(?= *<!-- ds:(?:fonts|ann):start -->)", " " * p["shellIndent"], html_out)
     os.makedirs(os.path.dirname(out_path(p)), exist_ok=True)
     open(out_path(p), "w", encoding="utf-8").write(html_out)
     model_keys = ["url", "pageType", "metaTitle", "metaDescription", "h1", "primaryKeyword", "secondaryKeywords",

@@ -1,5 +1,5 @@
 {
-  "url": "/services/", "file": "services/index.html",
+  "url": "/services/", "shellIndent": 12, "file": "services/index.html",
   "pageType": "hub", "action": "KEEP + REWRITE", "priority": "P0",
   "metaTitle": "Product Design Services: Research, UX, Systems | Designit",
   "metaDescription": "Product design services from discovery and UX research to SaaS design, design systems, AI product design, website design and branding, led by senior designers.",

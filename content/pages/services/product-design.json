@@ -1,5 +1,5 @@
 {
-  "url": "/services/product-design/",
+  "url": "/services/product-design/", "shellIndent": 12,
   "pageType": "service", "action": "KEEP + REWRITE", "priority": "P0",
   "metaTitle": "Product Design Agency for Complex Products | Designit",
   "metaDescription": "Senior-led product design: discovery, research, architecture, UX, UI, prototyping, design systems and developer handoff for new products and redesigns.",

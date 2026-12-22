@@ -5,16 +5,14 @@
   "priority": "P2",
   "metaTitle": "SaaS Onboarding Friction Checklist: 25 Checks | Designit",
   "metaDescription": "Find where new users stall in your SaaS onboarding: 25 checks across signup, first value, setup, guidance, teams, measurement and re-engagement.",
-  "h1": "Find where new users stall in your onboarding",
+  "h1": "SaaS onboarding checklist: 25 ways to spot friction",
   "eyebrow": [
     "25 checks",
     "8 groups",
     "About 10 minutes"
   ],
   "subtitle": "Activation problems usually sit in a few specific places: signup, the path to first value, setup and the moments after. Answer each check and see where to start.",
-  "ctas": [
-    { "label": "Jump to the 25 checks", "href": "#checklist" }
-  ],
+  "ctas": [{"label": "Start the 25 checks", "href": "#checklist"}, {"label": "Discuss a drop-off", "href": "#quick-review"}],
   "breadcrumb": [
     [
       "Home",
@@ -48,7 +46,7 @@
   "pillarPage": "/services/saas-product-design/",
   "parentTopic": "B2B SaaS Product Design",
   "author": "Designit",
-  "updatedAt": "2026-10-05",
+  "updatedAt": "2026-12-20",
   "schemaType": "WebPage",
   "evidenceIds": [
     "EV-PROCESS-SAAS"
@@ -66,24 +64,28 @@
   ],
   "conversionEvent": "calculator_complete",
   "refreshInterval": "6 months",
+  "quickBrief": {"source": "quick-onboarding", "question": "Where do new users get stuck?"},
+  "analyticsVersion": 4,
   "scripts": [
+    "/quick-brief.js?v=1",
     "/checklist-tool.js?v=2"
   ],
   "cta": {
     "heading": "Where do your new users stop?",
-    "body": "Bring your step-level drop-off and we'll show you where we would start.",
+    "body": "Tell us the step where users stop. If you have counts, include how many started and finished that step.",
     "buttons": [
       {
-        "label": "Discuss your SaaS product",
+        "label": "Use the full project brief",
         "href": "/start-a-project/",
         "event": "start_project"
       },
       {
-        "label": "UX audit",
-        "href": "/services/ux-audit/"
+        "label": "See audit examples",
+        "href": "/services/ux-audit/#ux-audit-examples"
       }
     ]
   },
+  "heroTrail": "\n            ",
   "sections": [
     {
       "type": "answer",
@@ -92,12 +94,13 @@
       "answer": "SaaS onboarding drop-off usually comes from asking for effort before showing value: long signups, setup that has to be finished before anything useful happens, empty screens with no next step, and no follow-up for users who stall.",
       "body": "Work through the checks with your own signup flow open, ideally as a new account. Our <a href=\"/blog/saas-onboarding-ux-best-practices-india/\">SaaS onboarding guide</a> explains the patterns behind each group."
     },
+    {"type": "html", "id": "diagnose-onboarding-friction", "heading": "How do you diagnose a SaaS onboarding drop-off?", "ground": "light", "html": "<div class=\"answer-block\"><p class=\"answer\">Start with the first valuable action, not the signup count. Map the steps a new user must complete to reach that outcome, then find the earliest step where people stop.</p><p>A drop-off chart tells you <em>where</em> to investigate, not <em>why</em> someone left. Pair event data with a small set of consented session observations or usability interviews before choosing a redesign. A useful first pass is to compare new users by role, device and acquisition source rather than pooling everyone together.</p></div>\n            <ol class=\"steps\">\n                <li class=\"step\"><h3>Define activation</h3><p>Choose an outcome that demonstrates value for your product, such as a first report shared, a workspace configured or a teammate's first completed task. A login alone is rarely enough.</p></li>\n                <li class=\"step\"><h3>Instrument the journey</h3><p>Measure signup completed, first login, setup started, setup completed, first key action and return usage. Track the denominator at each step so a 20% drop means the same thing to everyone on the team.</p></li>\n                <li class=\"step\"><h3>Investigate one bottleneck</h3><p>Review recordings or interview a few affected users with appropriate consent. Note whether they lacked permission, context, sample data, guidance or confidence. Fix one cause and compare the same cohort before and after.</p></li>\n            </ol>\n            <div class=\"answer-block\"><p><strong>Example:</strong> A team-based SaaS product may show a high signup completion rate but poor first-project creation. Before adding a product tour, check whether new members need an administrator to create a workspace, whether an empty screen explains the next action, and whether access errors can be recovered from. These are investigation hypotheses, not measured findings about a particular product.</p><p>Use the <a href=\"/resources/ux-audit-checklist/\">48-check UX audit scorecard</a> when friction extends beyond onboarding. For a scoped review with evidence and prioritised fixes, see <a href=\"/services/ux-audit/\">UX audit services</a>; for a broader redesign, explore <a href=\"/services/saas-product-design/\">B2B SaaS product design</a>.</p></div>"},
     {
       "type": "answer",
       "id": "worked-example",
       "heading": "Example: calculate drop-off by step",
       "answer": "In an illustrative seven-day cohort, 120 accounts sign up, 90 start setup, 45 complete setup and 30 share a first report.",
-      "body": "Setup completion is 45 of 90 (50%). Overall activation is 30 of 120 (25%). Investigate setup completion first, then compare like-for-like cohorts and pair the numbers with observed sessions."
+      "body": ["Setup completion is 45 of 90 (50%). Overall activation is 30 of 120 (25%). Investigate setup completion first, then compare like-for-like cohorts and pair the numbers with observed sessions.", "<strong>What to test:</strong> If setup requires a data import, let users preview a report with sample data. Track whether they then share a report using their own data within seven days. Exclude sample reports from activation."]
     },
     {
       "type": "tool",
