@@ -154,3 +154,7 @@ assets/projects/tata-elxsi/thumb-instrument-cluster.png
 
 # Page specs and generator data (source of truth for generated pages) — not served
 content/
+
+# Hidden at the owner's request 2026-11-24 (Tata Elxsi): kept in git, not served
+assets/projects/tata-elxsi/
+assets/logos/tata-elxsi.svg
