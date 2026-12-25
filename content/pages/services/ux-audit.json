@@ -3,11 +3,11 @@
   "pageType": "service",
   "action": "KEEP + REWRITE",
   "priority": "P0",
-  "metaTitle": "UX Audit Services for SaaS, Websites & Apps | Designit",
-  "metaDescription": "A fixed-scope UX audit for SaaS products, websites and apps: heuristic review, analytics evidence, an accessibility pass and a prioritised fix list.",
-  "h1": "Find the friction before it costs you users",
+  "metaTitle": "UX Audit Services in India for SaaS & Apps | Designit",
+  "metaDescription": "Fixed-scope UX audit for SaaS teams in India: heuristic, analytics and WCAG 2.1 AA review, ranked fix list in two weeks. Request a written scope.",
+  "h1": "UX audit services for SaaS products in India",
   "eyebrow": ["Fixed scope", "Two weeks", "Prioritised fix list"],
-  "subtitle": "A UX audit finds where people get stuck in your product or website, explains why, and ranks every fix by impact against effort. You get a backlog your team can act on, not a report that gets filed.",
+  "subtitle": "Our two-week, fixed-scope UX audit finds where users get stuck, explains why, and ranks every fix by impact and effort. You get a backlog your team can ship, with annotated screens and a live walkthrough.",
   "ctas": [
     {"label": "Request a UX audit", "href": "/start-a-project/", "event": "start_project"},
     {"label": "Try the UX audit checklist", "href": "/blog/ux-audit-checklist/"}
@@ -27,7 +27,7 @@
   "pillarPage": "/services/ux-audit/",
   "parentTopic": "ux audit",
   "author": "Designit",
-  "updatedAt": "2026-10-04",
+  "updatedAt": "2026-12-24",
   "schemaType": "Service",
   "evidenceIds": ["EV-PROCESS-AUDIT", "EV-ADDA-SCOPE", "EV-KELP-SCOPE"],
   "relatedServices": ["/services/ux-research/", "/services/saas-product-design/", "/services/conversion-optimization/", "/services/website-design/"],
@@ -53,6 +53,12 @@
         "Ours combines three kinds of evidence: a heuristic and task-based review of your core journeys, your analytics and session data where you have them, and a WCAG 2.1 AA accessibility pass. It applies to SaaS products, mobile apps and marketing websites alike.",
         "The output that matters is the ranking. Most audits hand over a long list of observations with no priorities; ours scores every finding so the work sorts itself into quick wins and structural changes. To run a first pass yourself, start with our <a href=\"/blog/ux-audit-checklist/\">48-point UX audit checklist</a>."
       ]
+    },
+    {
+      "type": "answer", "id": "ux-audit-india",
+      "heading": "Who is this UX audit for in India?",
+      "answer": "It suits SaaS, fintech, edtech and enterprise teams that have a live product and a specific problem: sign-ups that don't activate, demo pages that don't convert, or support tickets repeating the same confusion.",
+      "body": ["Designit is based in Noida and works with clients in India and the UAE, and takes on projects for teams in the US and the UK."]
     },
     {
       "type": "cards", "id": "problems-a-ux-audit-reveals",
@@ -138,7 +144,7 @@
     },
     {
       "type": "answer", "id": "how-much-does-a-ux-audit-cost",
-      "heading": "How much does a UX audit cost?",
+      "heading": "How much does a UX audit cost in India?",
       "answer": "A UX audit is quoted as a fixed fee against a written scope, agreed before any work starts, so there is no hourly drift. The fee depends on how much of the product is in scope, not on a day rate.",
       "body": [
         "What moves the price: the number of journeys audited; how many platforms are involved (web, iOS, Android); whether analytics and session data are available; how deep the accessibility review needs to go; whether you want recommendations as written guidance or as wireframes for the top fixes; and whether the audit includes a round of usability testing with real users.",

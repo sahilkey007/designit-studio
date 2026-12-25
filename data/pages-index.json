@@ -3547,9 +3547,9 @@
   "/services/ux-audit/": {
     "url": "/services/ux-audit/",
     "pageType": "service",
-    "metaTitle": "UX Audit Services for SaaS, Websites & Apps | Designit",
-    "metaDescription": "A fixed-scope UX audit for SaaS products, websites and apps: heuristic review, analytics evidence, an accessibility pass and a prioritised fix list.",
-    "h1": "Find the friction before it costs you users",
+    "metaTitle": "UX Audit Services in India for SaaS & Apps | Designit",
+    "metaDescription": "Fixed-scope UX audit for SaaS teams in India: heuristic, analytics and WCAG 2.1 AA review, ranked fix list in two weeks. Request a written scope.",
+    "h1": "UX audit services for SaaS products in India",
     "primaryKeyword": "ux audit services",
     "secondaryKeywords": [
       "ux audit agency",
@@ -3573,7 +3573,7 @@
     "pillarPage": "/services/ux-audit/",
     "parentTopic": "ux audit",
     "author": "Designit",
-    "updatedAt": "2026-10-04",
+    "updatedAt": "2026-12-24",
     "schemaType": "Service",
     "evidenceIds": [
       "EV-PROCESS-AUDIT",
@@ -3624,6 +3624,7 @@
     "action": "KEEP + REWRITE",
     "h2s": [
       "What is a UX audit?",
+      "Who is this UX audit for in India?",
       "What problems can a UX audit reveal?",
       "When should you conduct a UX audit?",
       "What we evaluate",
@@ -3631,7 +3632,7 @@
       "What does a B2B SaaS UX audit cover?",
       "What you receive",
       "How long does a UX audit take?",
-      "How much does a UX audit cost?",
+      "How much does a UX audit cost in India?",
       "UX audit vs UX research vs usability testing",
       "SaaS, website and mobile app UX audits",
       "UX audit examples",
