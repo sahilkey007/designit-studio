@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
 # Block build artifacts and tooling directories
 Disallow: /_next/
@@ -40,6 +41,7 @@ Allow: /
 # Google (organic + AI: Gemini, SGE, AI Overviews)
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
@@ -47,6 +49,7 @@ Allow: /
 # Microsoft Bing / Copilot
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
 
 User-agent: msnbot
 Allow: /
