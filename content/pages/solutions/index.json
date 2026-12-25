@@ -1,5 +1,5 @@
 {
-  "url": "/solutions/", "pageType": "hub", "action": "CREATE", "priority": "P1",
+  "url": "/solutions/", "shellIndent": 4, "pageType": "hub", "action": "CREATE", "priority": "P1",
   "metaTitle": "Product Design Solutions by Problem | Designit",
   "metaDescription": "Start from the problem you have: launching an MVP, redesigning a product, modernising legacy UX, scaling a design system or improving conversion.",
   "h1": "Start with the problem you have",

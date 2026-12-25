@@ -1,5 +1,5 @@
 {
-  "url": "/",
+  "url": "/", "shellIndent": 12,
   "file": "index.html",
   "pageType": "home",
   "action": "REWRITE",
@@ -294,7 +294,7 @@
           "Portfolio shots",
           "Case studies, often anonymised",
           "Their previous roles",
-          "18 published case studies and named recommendations"
+          "16 published case studies, four client overviews and named recommendations"
         ]
       ],
       "note": "General patterns, not rules: there are excellent freelancers, agencies and in-house designers. The right choice depends on your budget, timeline and how much strategy you need. <a href=\"/blog/freelancer-vs-design-agency-startups/\">Freelancer or agency? A fuller comparison</a>."

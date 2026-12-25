@@ -818,7 +818,7 @@
     "url": "/projects/",
     "pageType": "hub",
     "metaTitle": "Selected Product Design Work & Case Studies | Designit",
-    "metaDescription": "Product design case studies across EdTech, B2B SaaS, developer tools, PropTech and automotive HMI: the problem, what we designed and what changed.",
+    "metaDescription": "Product design case studies across EdTech, B2B SaaS, developer tools and PropTech: the problem, what we designed and what changed.",
     "h1": "Selected product design work",
     "primaryKeyword": "product design case studies",
     "secondaryKeywords": [
@@ -831,7 +831,7 @@
     "funnelStage": "evaluation / vendor",
     "topicCluster": "Work",
     "author": "Designit",
-    "updatedAt": "2026-10-06",
+    "updatedAt": "2026-12-16",
     "schemaType": "CollectionPage",
     "evidenceIds": [
       "EV-ADDA-SCOPE",
@@ -2175,7 +2175,7 @@
     "funnelStage": "problem-aware",
     "topicCluster": "Resources",
     "author": "Designit",
-    "updatedAt": "2026-10-05",
+    "updatedAt": "2026-12-20",
     "schemaType": "CollectionPage",
     "conversionEvent": "asset_open",
     "refreshInterval": "quarterly",
@@ -2201,7 +2201,9 @@
       "/blog/ux-audit-checklist/",
       "/resources/ai-product-ux-checklist/",
       "/resources/saas-onboarding-friction-checklist/",
+      "/resources/saas-ux-audit-sample-report/",
       "/resources/ux-audit-checklist/",
+      "/resources/ux-audit-checklist/ux-audit-48-check-worksheet.csv",
       "/resources/website-ux-scorecard/",
       "/services/ux-audit/",
       "/start-a-project/"
@@ -2294,7 +2296,7 @@
     "pageType": "tool",
     "metaTitle": "SaaS Onboarding Friction Checklist: 25 Checks | Designit",
     "metaDescription": "Find where new users stall in your SaaS onboarding: 25 checks across signup, first value, setup, guidance, teams, measurement and re-engagement.",
-    "h1": "Find where new users stall in your onboarding",
+    "h1": "SaaS onboarding checklist: 25 ways to spot friction",
     "primaryKeyword": "saas onboarding checklist",
     "secondaryKeywords": [
       "saas onboarding friction",
@@ -2314,7 +2316,7 @@
     "pillarPage": "/services/saas-product-design/",
     "parentTopic": "B2B SaaS Product Design",
     "author": "Designit",
-    "updatedAt": "2026-10-05",
+    "updatedAt": "2026-12-20",
     "schemaType": "WebPage",
     "evidenceIds": [
       "EV-PROCESS-SAAS"
@@ -2332,16 +2334,16 @@
     ],
     "cta": {
       "heading": "Where do your new users stop?",
-      "body": "Bring your step-level drop-off and we'll show you where we would start.",
+      "body": "Tell us the step where users stop. If you have counts, include how many started and finished that step.",
       "buttons": [
         {
-          "label": "Discuss your SaaS product",
+          "label": "Use the full project brief",
           "href": "/start-a-project/",
           "event": "start_project"
         },
         {
-          "label": "UX audit",
-          "href": "/services/ux-audit/"
+          "label": "See audit examples",
+          "href": "/services/ux-audit/#ux-audit-examples"
         }
       ]
     },
@@ -2351,6 +2353,8 @@
     "action": "CREATE",
     "h2s": [
       "What causes SaaS onboarding drop-off?",
+      "How do you diagnose a SaaS onboarding drop-off?",
+      "Example: calculate drop-off by step",
       "The checklist: 25 checks",
       "Related",
       "FAQ"
@@ -2365,11 +2369,80 @@
       "/blog/saas-onboarding-ux-best-practices-india/",
       "/industries/b2b-saas/",
       "/resources/",
+      "/resources/ux-audit-checklist/",
       "/services/saas-product-design/",
       "/services/ux-audit/",
       "/start-a-project/"
     ],
     "file": "resources/saas-onboarding-friction-checklist/index.html"
+  },
+  "/resources/saas-ux-audit-sample-report/": {
+    "url": "/resources/saas-ux-audit-sample-report/",
+    "pageType": "resource",
+    "metaTitle": "SaaS UX Audit Sample Report (Illustrative) | Designit",
+    "metaDescription": "See what a SaaS UX audit report contains: annotated screens, severity ratings, a prioritised fix list and measurement criteria. An illustrative sample.",
+    "h1": "What a SaaS UX audit report looks like",
+    "primaryKeyword": "saas ux audit sample report",
+    "secondaryKeywords": [
+      "ux audit report example",
+      "ui ux audit service for saas companies"
+    ],
+    "searchIntent": "commercial",
+    "businessIntent": "Sample deliverable for the UX audit service",
+    "funnelStage": "evaluation / buying",
+    "audience": [
+      "SaaS founders",
+      "Heads of product"
+    ],
+    "topicCluster": "UX Audit",
+    "pillarPage": "/services/ux-audit/",
+    "parentTopic": "ux audit",
+    "author": "Designit",
+    "updatedAt": "2026-12-23",
+    "schemaType": "WebPage",
+    "evidenceIds": [
+      "EV-PROCESS-AUDIT"
+    ],
+    "relatedServices": [
+      "/services/ux-audit/"
+    ],
+    "cta": {
+      "heading": "Want this for your product?",
+      "body": "Tell us which journey is not working. We agree the scope in writing before any work starts.",
+      "buttons": [
+        {
+          "label": "Request a UX audit",
+          "href": "/start-a-project/",
+          "event": "start_project"
+        },
+        {
+          "label": "About the UX audit service",
+          "href": "/services/ux-audit/"
+        }
+      ]
+    },
+    "conversionEvent": "start_project",
+    "refreshInterval": "quarterly",
+    "priority": "P1",
+    "action": "CREATE",
+    "h2s": [
+      "About this sample",
+      "How severity is rated",
+      "Findings summary",
+      "Annotated findings",
+      "Suggested sequence",
+      "What an audit cannot tell you on its own"
+    ],
+    "faq": [],
+    "internalLinks": [
+      "/",
+      "/blog/ux-audit-checklist/",
+      "/resources/",
+      "/services/ux-audit/",
+      "/services/ux-research/",
+      "/start-a-project/"
+    ],
+    "file": "resources/saas-ux-audit-sample-report/index.html"
   },
   "/resources/ux-audit-checklist/": {
     "url": "/resources/ux-audit-checklist/",
@@ -2396,7 +2469,7 @@
     "pillarPage": "/services/ux-audit/",
     "parentTopic": "UX Audit",
     "author": "Designit",
-    "updatedAt": "2026-10-05",
+    "updatedAt": "2026-12-19",
     "schemaType": "WebPage",
     "evidenceIds": [
       "EV-PROCESS-AUDIT"
@@ -2433,6 +2506,7 @@
     "action": "CREATE",
     "h2s": [
       "How do you use a UX audit checklist?",
+      "Which UX audit findings should you fix first?",
       "The checklist: 48 checks",
       "Related",
       "FAQ"
@@ -2446,6 +2520,8 @@
       "/",
       "/blog/ux-audit-checklist/",
       "/resources/",
+      "/resources/saas-onboarding-friction-checklist/",
+      "/resources/ux-audit-checklist/ux-audit-48-check-worksheet.csv",
       "/services/ux-audit/",
       "/start-a-project/"
     ],
@@ -3006,6 +3082,7 @@
       "Design system implementation",
       "Design system ROI",
       "Design systems for SaaS and enterprise",
+      "How do you know whether your design system is being adopted?",
       "Case studies",
       "What does a design system cost?",
       "FAQ"
@@ -3025,7 +3102,9 @@
       "/projects/adda247/",
       "/projects/betacrew/",
       "/projects/kelp-global/",
+      "/resources/ux-audit-checklist/",
       "/services/",
+      "/services/saas-product-design/",
       "/start-a-project/"
     ],
     "file": "services/design-systems/index.html"
@@ -3327,6 +3406,7 @@
       "When does a SaaS product need redesign?",
       "SaaS problems we help solve",
       "SaaS product design process",
+      "How should a B2B SaaS team choose a product design partner?",
       "SaaS case studies",
       "What does SaaS product design cost?",
       "How long does a SaaS redesign take?",
@@ -3351,7 +3431,9 @@
       "/projects/adda247/",
       "/projects/betacrew/",
       "/projects/kelp-global/",
+      "/resources/saas-onboarding-friction-checklist/",
       "/services/",
+      "/services/design-systems/",
       "/services/ux-audit/",
       "/start-a-project/"
     ],
@@ -3465,9 +3547,9 @@
   "/services/ux-audit/": {
     "url": "/services/ux-audit/",
     "pageType": "service",
-    "metaTitle": "UX Audit Services for SaaS, Websites & Apps | Designit",
-    "metaDescription": "A fixed-scope UX audit for SaaS products, websites and apps: heuristic review, analytics evidence, an accessibility pass and a prioritised fix list.",
-    "h1": "Find the friction before it costs you users",
+    "metaTitle": "UX Audit Services in India for SaaS & Apps | Designit",
+    "metaDescription": "Fixed-scope UX audit for SaaS teams in India: heuristic, analytics and WCAG 2.1 AA review, ranked fix list in two weeks. Request a written scope.",
+    "h1": "UX audit services for SaaS products in India",
     "primaryKeyword": "ux audit services",
     "secondaryKeywords": [
       "ux audit agency",
@@ -3491,7 +3573,7 @@
     "pillarPage": "/services/ux-audit/",
     "parentTopic": "ux audit",
     "author": "Designit",
-    "updatedAt": "2026-10-04",
+    "updatedAt": "2026-12-24",
     "schemaType": "Service",
     "evidenceIds": [
       "EV-PROCESS-AUDIT",
@@ -3542,13 +3624,15 @@
     "action": "KEEP + REWRITE",
     "h2s": [
       "What is a UX audit?",
+      "Who is this UX audit for in India?",
       "What problems can a UX audit reveal?",
       "When should you conduct a UX audit?",
       "What we evaluate",
       "Our UX audit methodology",
+      "What does a B2B SaaS UX audit cover?",
       "What you receive",
       "How long does a UX audit take?",
-      "How much does a UX audit cost?",
+      "How much does a UX audit cost in India?",
       "UX audit vs UX research vs usability testing",
       "SaaS, website and mobile app UX audits",
       "UX audit examples",
@@ -3577,6 +3661,9 @@
       "/industries/fintech/",
       "/projects/adda247/",
       "/projects/kelp-global/",
+      "/resources/saas-onboarding-friction-checklist/",
+      "/resources/saas-ux-audit-sample-report/",
+      "/resources/ux-audit-checklist/",
       "/services/",
       "/services/mobile-app-design/",
       "/services/saas-product-design/",
@@ -4307,7 +4394,7 @@
     "pageType": "location",
     "metaTitle": "UI/UX Design Agency for UK Software Teams | Designit",
     "metaDescription": "Senior UI/UX and product design for UK software teams: a shared working day, WCAG 2.2 AA and GDPR-aware flows, GBP invoicing and full IP assignment.",
-    "h1": "A senior design partner for UK software teams, in your working day",
+    "h1": "UI/UX design for UK software teams",
     "primaryKeyword": "ui ux design agency uk",
     "secondaryKeywords": [
       "product design agency uk",
@@ -4325,7 +4412,7 @@
     "pillarPage": "/locations/",
     "parentTopic": "ui ux design agency uk",
     "author": "Designit",
-    "updatedAt": "2026-10-04",
+    "updatedAt": "2026-12-20",
     "schemaType": "WebPage",
     "evidenceIds": [
       "EV-BETACREW-SCOPE",
@@ -4341,17 +4428,17 @@
       "/projects/kelp-global/"
     ],
     "cta": {
-      "heading": "Same working day, senior design team",
-      "body": "We usually suggest starting with a two-week UX audit, a low-risk way to test the working relationship.",
+      "heading": "Which workflow needs a redesign?",
+      "body": "Describe one task your team wants to simplify. We’ll reply with a suggested starting point.",
       "buttons": [
         {
-          "label": "Discuss your product",
+          "label": "Use the full project brief",
           "href": "/start-a-project/",
           "event": "start_project"
         },
         {
-          "label": "UX audit",
-          "href": "/services/ux-audit/"
+          "label": "See audit examples",
+          "href": "/services/ux-audit/#ux-audit-examples"
         }
       ]
     },
@@ -4379,6 +4466,7 @@
       "/projects/betacrew/",
       "/projects/kelp-global/",
       "/services/ux-audit/",
+      "/solutions/legacy-product-modernization/",
       "/start-a-project/"
     ],
     "file": "ui-ux-design-agency-uk/index.html"
@@ -4387,8 +4475,8 @@
     "url": "/ui-ux-design-agency-usa/",
     "pageType": "location",
     "metaTitle": "UI/UX Design Agency for US Software Companies | Designit",
-    "metaDescription": "A senior UI/UX and product design team for US SaaS and enterprise companies: EST/PST overlap, ADA and WCAG 2.1 AA as standard, USD contracts and IP assignment.",
-    "h1": "A senior design team for US software companies",
+    "metaDescription": "A senior UI/UX and product design team for US SaaS and enterprise companies: Eastern and Pacific time overlap, ADA and WCAG 2.1 AA as standard, USD contracts and IP assignment.",
+    "h1": "UI/UX design for US SaaS and enterprise teams",
     "primaryKeyword": "ui ux design agency usa",
     "secondaryKeywords": [
       "ui ux design companies in usa",
@@ -4406,7 +4494,7 @@
     "pillarPage": "/locations/",
     "parentTopic": "ui ux design agency usa",
     "author": "Designit",
-    "updatedAt": "2026-10-04",
+    "updatedAt": "2026-12-20",
     "schemaType": "WebPage",
     "evidenceIds": [
       "EV-KELP-SCOPE",
@@ -4422,17 +4510,17 @@
       "/projects/betacrew/"
     ],
     "cta": {
-      "heading": "Senior design capacity this quarter, not after a long hire",
-      "body": "Tell us about your product and timeline. We usually suggest starting with a two-week UX audit, to test working together across the distance.",
+      "heading": "Where does your product lose users?",
+      "body": "Share one point of friction. We’ll reply with a suggested first step for your product team.",
       "buttons": [
         {
-          "label": "Discuss your product",
+          "label": "Use the full project brief",
           "href": "/start-a-project/",
           "event": "start_project"
         },
         {
-          "label": "UX audit",
-          "href": "/services/ux-audit/"
+          "label": "See audit examples",
+          "href": "/services/ux-audit/#ux-audit-examples"
         }
       ]
     },

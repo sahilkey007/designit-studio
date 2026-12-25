@@ -93,6 +93,7 @@ Designit Studio (designit.co.in) is independent and not affiliated with Designit
 - [AI Product UX Checklist: Trust, Control, Recovery](https://designit.co.in/resources/ai-product-ux-checklist/)
 - [SaaS Onboarding Friction Checklist: 25 Checks](https://designit.co.in/resources/saas-onboarding-friction-checklist/)
 - [Interactive UX Audit Checklist (48 Checks)](https://designit.co.in/resources/ux-audit-checklist/)
+- [SaaS UX Audit Sample Report (Illustrative)](https://designit.co.in/resources/saas-ux-audit-sample-report/): Illustrative audit deliverable on a fictional product, not client work.
 - [Website UX Scorecard: Check What Converts](https://designit.co.in/resources/website-ux-scorecard/)
 - [Blog | Designit: UI/UX Insights for Startup Founders](https://designit.co.in/blog/)
 - [AI-Driven Website Design Services in India](https://designit.co.in/blog/ai-driven-website-design-services-india/)

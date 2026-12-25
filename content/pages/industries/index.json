@@ -1,5 +1,5 @@
 {
-  "url": "/industries/",
+  "url": "/industries/", "shellIndent": 12,
   "file": "industries/index.html",
   "pageType": "hub",
   "action": "KEEP + REWRITE",

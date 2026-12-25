@@ -1,0 +1,11 @@
+<form id="quick-brief" hidden method="post" data-source="{{SOURCE}}">
+<fieldset>
+<legend>Request a UX review</legend>
+<label>Your name<input required name="fullName" autocomplete="name" maxlength="100"></label>
+<label>Work email<input required name="email" type="email" autocomplete="email" maxlength="254"></label>
+<label>{{QUESTION}}<textarea required name="problem" minlength="10" maxlength="1200" rows="3"></textarea></label>
+<small>Leave out confidential details. We’ll use your email to reply about this request.</small>
+<button class="btn btn-primary" type="submit">Send my brief</button>
+</fieldset>
+<div role="status" aria-live="polite"></div>
+</form>

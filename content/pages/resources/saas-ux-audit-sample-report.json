@@ -1,0 +1,205 @@
+{
+  "url": "/resources/saas-ux-audit-sample-report/",
+  "pageType": "resource",
+  "action": "CREATE",
+  "priority": "P1",
+  "metaTitle": "SaaS UX Audit Sample Report (Illustrative) | Designit",
+  "metaDescription": "See what a SaaS UX audit report contains: annotated screens, severity ratings, a prioritised fix list and measurement criteria. An illustrative sample.",
+  "h1": "What a SaaS UX audit report looks like",
+  "eyebrow": [
+    "Illustrative sample",
+    "Fictional product",
+    "No client data"
+  ],
+  "subtitle": "An excerpt in the format of an audit deliverable, so you can see what you would receive before asking for one.",
+  "ctas": [
+    {
+      "label": "Request a UX audit",
+      "href": "/start-a-project/",
+      "event": "start_project"
+    },
+    {
+      "label": "See the findings",
+      "href": "#findings"
+    }
+  ],
+  "breadcrumb": [
+    [
+      "Home",
+      "/"
+    ],
+    [
+      "Resources",
+      "/resources/"
+    ],
+    [
+      "SaaS UX audit sample report",
+      "/resources/saas-ux-audit-sample-report/"
+    ]
+  ],
+  "primaryKeyword": "saas ux audit sample report",
+  "secondaryKeywords": [
+    "ux audit report example",
+    "ui ux audit service for saas companies"
+  ],
+  "searchIntent": "commercial",
+  "businessIntent": "Sample deliverable for the UX audit service",
+  "funnelStage": "evaluation / buying",
+  "audience": [
+    "SaaS founders",
+    "Heads of product"
+  ],
+  "topicCluster": "UX Audit",
+  "pillarPage": "/services/ux-audit/",
+  "parentTopic": "ux audit",
+  "author": "Designit",
+  "updatedAt": "2026-12-23", "analyticsVersion": 4,
+  "schemaType": "WebPage",
+  "evidenceIds": [
+    "EV-PROCESS-AUDIT"
+  ],
+  "relatedServices": [
+    "/services/ux-audit/"
+  ],
+  "conversionEvent": "start_project",
+  "refreshInterval": "quarterly",
+  "css": ".sar{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;margin:36px 0 0}.sar figure{margin:0}.sar img{width:100%;height:auto;display:block;border-radius:12px}.sar h3{font-size:20px;margin:0 0 12px}.sar p{font-size:16px;line-height:1.7;color:var(--text-tertiary);margin:0 0 10px}.sar strong{color:#fff}@media(max-width:800px){.sar{grid-template-columns:1fr;gap:16px}}",
+  "sections": [
+    {
+      "type": "answer",
+      "id": "about-this-sample",
+      "heading": "About this sample",
+      "answer": "This is an illustrative report on a fictional project-billing app for small service teams. It is not client work, and no finding here comes from real users or analytics.",
+      "body": [
+        "A real audit covers the journeys agreed at scoping and uses your screens and, where you have it, your data. This excerpt follows one journey: from sign-up to sending the first invoice."
+      ]
+    },
+    {
+      "type": "table",
+      "id": "severity-scale",
+      "heading": "How severity is rated",
+      "columns": [
+        "Severity",
+        "Meaning",
+        "Typical response"
+      ],
+      "rows": [
+        [
+          "Blocking",
+          "Stops a user completing a core task",
+          "Fix before other design work"
+        ],
+        [
+          "Major",
+          "The task can be completed, with confusion or rework",
+          "Plan into the next sprints"
+        ],
+        [
+          "Minor",
+          "Friction or inconsistency that does not stop the task",
+          "Batch with related work"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "id": "summary",
+      "heading": "Findings summary",
+      "intro": "Each finding is scored on user impact and effort, which decides where it goes.",
+      "columns": [
+        "Finding",
+        "Severity",
+        "User impact",
+        "Effort",
+        "Where it goes"
+      ],
+      "rows": [
+        [
+          "1. Teammate invites are required during setup",
+          "Blocking",
+          "High",
+          "Low",
+          "Quick win"
+        ],
+        [
+          "2. Setup cannot be skipped or resumed",
+          "Blocking",
+          "High",
+          "Medium",
+          "Next sprint"
+        ],
+        [
+          "3. Empty dashboard gives no next step",
+          "Major",
+          "High",
+          "Medium",
+          "Next sprint"
+        ],
+        [
+          "4. Invoice errors do not identify the field",
+          "Major",
+          "Medium",
+          "Low",
+          "Quick win"
+        ]
+      ]
+    },
+    {
+      "type": "html",
+      "id": "findings",
+      "heading": "Annotated findings",
+      "html": "<div class=\"sar\"><figure><img src=\"/assets/resources/sample-audit/invite-step.svg\" alt=\"Fictional setup screen with required teammate email fields and no skip option. Marker 1 is on the required fields, marker 2 on the only button.\" width=\"640\" height=\"400\" loading=\"lazy\"></figure><div><p class=\"card-kicker\">Severity: Blocking</p><h3>Findings 1 and 2: setup forces invites before any value</h3><p><strong>Observed.</strong> Step 2 requires teammate emails (1) and offers no way to skip or return later (2).</p><p><strong>Why it matters.</strong> A first user who is evaluating alone, or lacks permission to invite, cannot reach their first project.</p><p><strong>Recommendation.</strong> Make invites optional, add “Do this later”, and prompt again after the first project exists.</p><p><strong>How to measure.</strong> Share of new accounts that create a first project, and drop-off at step 2.</p></div></div><div class=\"sar\"><figure><img src=\"/assets/resources/sample-audit/empty-dashboard.svg\" alt=\"Fictional dashboard showing three zero counters and the text No data to display. Marker 3 is on that text.\" width=\"640\" height=\"400\" loading=\"lazy\"></figure><div><p class=\"card-kicker\">Severity: Major</p><h3>Finding 3: the empty dashboard gives no next step</h3><p><strong>Observed.</strong> After setup the home screen shows zeros and “No data to display” (3).</p><p><strong>Why it matters.</strong> The user has to guess which of five menu items starts the work.</p><p><strong>Recommendation.</strong> Replace the counters with one primary action, “Create your first project”, and a short example.</p><p><strong>How to measure.</strong> Time from finishing setup to first project created.</p></div></div><div class=\"sar\"><figure><img src=\"/assets/resources/sample-audit/form-error.svg\" alt=\"Fictional invoice form with a single message at the top reading Something went wrong. Marker 4 is on that message.\" width=\"640\" height=\"400\" loading=\"lazy\"></figure><div><p class=\"card-kicker\">Severity: Major</p><h3>Finding 4: the error does not say what to fix</h3><p><strong>Observed.</strong> One message above the form (4). No field is marked.</p><p><strong>Why it matters.</strong> The user rechecks every field, and screen-reader users are not told which input failed.</p><p><strong>Recommendation.</strong> Put a specific message next to each failing field, keep the typed values and move focus to the first error.</p><p><strong>How to measure.</strong> Failed submissions per successful invoice, and abandonment after an error.</p></div></div>"
+    },
+    {
+      "type": "table",
+      "id": "roadmap",
+      "heading": "Suggested sequence",
+      "columns": [
+        "Stage",
+        "Changes",
+        "Before moving on, check"
+      ],
+      "rows": [
+        [
+          "Quick wins",
+          "Optional invites; field-level error messages",
+          "Events for setup steps and form errors are recording"
+        ],
+        [
+          "Next sprint",
+          "Resumable setup; a guided empty state",
+          "A few target users can create a first project unaided"
+        ],
+        [
+          "Review",
+          "Compare against the baseline taken before release",
+          "Keep, revise or roll back each change"
+        ]
+      ]
+    },
+    {
+      "type": "prose",
+      "id": "limits",
+      "heading": "What an audit cannot tell you on its own",
+      "paras": [
+        "An expert review shows what is likely to cause friction. It does not prove how often it happens or how much it costs. Analytics can size the problem, and <a href=\"/services/ux-research/\">user research</a> or task testing can confirm the cause.",
+        "To run a first pass on your own product, use the <a href=\"/blog/ux-audit-checklist/\">UX audit checklist</a>. For scope, timing and pricing approach, see the <a href=\"/services/ux-audit/\">UX audit service</a>."
+      ]
+    }
+  ],
+  "cta": {
+    "heading": "Want this for your product?",
+    "body": "Tell us which journey is not working. We agree the scope in writing before any work starts.",
+    "buttons": [
+      {
+        "label": "Request a UX audit",
+        "href": "/start-a-project/",
+        "event": "start_project"
+      },
+      {
+        "label": "About the UX audit service",
+        "href": "/services/ux-audit/"
+      }
+    ]
+  }
+}
