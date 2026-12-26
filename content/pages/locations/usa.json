@@ -1,7 +1,7 @@
 {
   "url": "/ui-ux-design-agency-usa/", "shellIndent": 12, "file": "ui-ux-design-agency-usa/index.html", "pageType": "location", "action": "KEEP + REWRITE", "priority": "P1",
   "metaTitle": "UI/UX Design Agency for US Software Companies | Designit",
-  "metaDescription": "A senior UI/UX and product design team for US SaaS and enterprise companies: Eastern and Pacific time overlap, ADA and WCAG 2.1 AA as standard, USD contracts and IP assignment.",
+  "metaDescription": "Senior UI/UX and product design for US SaaS and enterprise teams: Eastern and Pacific time overlap, ADA and WCAG 2.1 AA, USD contracts and IP assignment.",
   "h1": "UI/UX design for US SaaS and enterprise teams",
   "eyebrow": ["Eastern and Pacific time overlap", "ADA / WCAG 2.1 AA", "USD contracts"],
   "subtitle": "Losing trial users during setup? Our India-based designers can <a href=\"/services/ux-audit/#ux-audit-examples\">audit your onboarding flow</a>, rank the friction points and show engineering what to change first.",
@@ -40,7 +40,7 @@
      "paras": ["We are an India-based studio that works with US teams remotely; we do not have a US office and would rather say so. You get senior designers directly and capacity in weeks rather than after a months-long hire. The trade-off is time zone, which async working and a defined overlap window address but do not eliminate. If you need someone in the room every day, hire locally."]}
   ],
   "faq": [
-    {"q": "How do you handle the time difference with US teams?", "a": "We keep a 9 am to 1 pm Eastern time overlap window for live calls and reviews and run everything else async, through Loom walkthroughs, written updates and Figma comments. For Pacific teams, 9 am Pacific is noon Eastern.", "schemaA": "We keep a 9 am to 1 pm Eastern window for live calls and reviews and run everything else async, through Loom walkthroughs, written updates and Figma comments. For Pacific teams, 9 am Pacific is noon Eastern."},
+    {"q": "How do you handle the time difference with US teams?", "a": "We keep a 9 am to 1 pm Eastern time overlap window for live calls and reviews and run everything else async, through Loom walkthroughs, written updates and Figma comments. For Pacific teams, 9 am Pacific is noon Eastern."},
     {"q": "Do you have a US office?", "a": "No. We are an India-based studio that works with US teams remotely. What we offer is USD contracting, US-standard NDAs and IP assignment, Eastern and Pacific time overlap hours and senior designers on your project."},
     {"q": "Do you design to ADA and WCAG standards?", "a": "WCAG 2.1 AA is our default. In the US this matters commercially as well as ethically, because accessibility claims run into the thousands each year and enterprise procurement increasingly requires a VPAT."},
     {"q": "How do you handle IP, NDAs and contracting?", "a": "US-standard NDAs, full IP assignment on payment, and USD contracts. We provide W-8BEN documentation so your finance team isn't navigating an unfamiliar process."},
