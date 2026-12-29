@@ -126,7 +126,7 @@ Designit Studio (designit.co.in) is independent and not affiliated with Designit
 - [How to Reduce SaaS Onboarding Drop-Off](https://designit.co.in/blog/saas-onboarding-ux-best-practices-india/)
 - [Signs Your Tech Startup Needs a Rebrand in India](https://designit.co.in/blog/signs-your-company-needs-a-rebrand-india/)
 - [What a UI/UX Website Audit Covers (India, 2026)](https://designit.co.in/blog/ui-ux-audit-for-website-india/)
-- [UI/UX Design Cost in India 2026: Pricing Guide](https://designit.co.in/blog/ui-ux-design-pricing-india-2026/)
+- [UI/UX Design & SaaS Redesign Cost in India (2026)](https://designit.co.in/blog/ui-ux-design-pricing-india-2026/)
 - [UPI Payment UX Design India: Flows That Convert](https://designit.co.in/blog/upi-payment-ux-design-india/)
 - [SaaS UX Audit Checklist: 48 Checks for Product Teams](https://designit.co.in/blog/ux-audit-checklist/)
 - [Visual Identity vs Branding for Startups](https://designit.co.in/blog/visual-identity-vs-branding-startups/)
